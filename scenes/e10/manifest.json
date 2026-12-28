@@ -1,0 +1,37 @@
+{
+  "id": "e10",
+  "title": "The Low Rows",
+  "style": "Tonalism",
+  "location": "An invented frost hollow in the Hudson Valley, about 1910",
+  "zone": "Etc/GMT+5",
+  "seed": "low-rows/e10",
+  "engine": "0.3.0-alpha.1",
+  "epoch": "2026-12-12T17:00:00Z",
+  "speed": 480,
+  "renderer": "Three.js WebGLRenderer, WebGL 2, GLSL",
+  "reviewUTC": [
+    "2027-05-07T04:43:00Z",
+    "2047-05-07T04:35:00Z",
+    "2047-05-30T15:00:00Z"
+  ],
+  "pitch": "On frost nights an orchardist lights smoke pots under the apple trees, and the smoke lies over the blossom like a blanket. There is never enough for every row. In the morning, the blossom that survives shows where the smoke went.",
+  "reference": {
+    "primary": "George Inness, The Home of the Heron (brief/refs/35.jpg)",
+    "secondary": "James McNeill Whistler, Nocturne in Black and Gold: The Falling Rocket (brief/refs/34.jpg)",
+    "use": "Studied for visual principles only. No reference image is loaded or shipped."
+  },
+  "techniques": [
+    {
+      "quality": "Edges lost in atmosphere",
+      "method": "Crowns are soft density masks. Each edge widens with the smoke between the tree and the viewer, and layered smoke slices are drawn between the rows."
+    },
+    {
+      "quality": "Narrow value range with one warm note",
+      "method": "Every material writes value, coolness and ember light instead of colour. The final pass maps them to five close tones, with ember as the only strong accent. Brush grain is fixed to the canvas."
+    }
+  ],
+  "viewpoint": "Partway up the slope, looking slightly down five rows of round crowns towards a farmhouse. A phone in portrait moves left and widens to keep the replanted rows in view.",
+  "routine": "On frost nights the orchardist lights pots under two of five rows. Smoke cover decides which blossom browns by morning. On some nights the wind turns and carries the smoke off the rows. The rest of the year brings mowing, picking, pruning fires, felling and planting.",
+  "trace": "Trees whose blossom keeps failing are felled, burned and replaced with staked saplings, so the low, exposed rows stay young while the sheltered rows grow old.",
+  "clock": "480 times real time. One orchard day lasts three minutes and one 365-day year lasts about 18 hours 15 minutes. World dates follow the epoch, and seasons use a fixed 365-day year, so they drift by about one day every four years."
+}

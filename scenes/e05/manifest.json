@@ -1,0 +1,29 @@
+{
+  "id": "e05",
+  "title": "Everyone Moves Over",
+  "entrant": "E05",
+  "pitch": "A limestone square seen from the belfry of its own clock tower. The tower is never shown, only its huge violet shadow, and in summer everyone sits inside it and moves over as it moves. In the second summer lightning takes the spire. The shadow is blunt from then on, and that autumn the town plants an arc of seven plane trees where its tip used to fall. (Pitch A of two, approved.)",
+  "style": "Urban Impressionism",
+  "reference": "Camille Pissarro, Boulevard Montmartre, Spring (brief/refs/10.jpg), with the winter morning (11) and rain (12) for the crowds",
+  "techniques": [
+    "Shadow made of color, never black: every paving stroke stays put, works out whether it is in sun, shade, moonlight or lamplight, and chooses its color",
+    "People as clusters of small contrasting dabs (coat, head, sometimes a parasol, a stroke of cast shadow) that read as one moving mass"
+  ],
+  "location": "Largo da Torre, Vale de Cal (invented Portuguese river town)",
+  "viewpoint": "From the belfry of the clock tower, looking north and steeply down",
+  "routine": "The crowd chooses comfort: shade in summer, sun in winter, lamplight after dark. The bell rings every world hour, which is every 30 real seconds, and lifts the pigeons by day. Cloud and one great storm interrupt it",
+  "trace": "Lightning takes the spire, the shadow stays blunt, and seven plane trees grow where its tip used to fall, hour by hour. The paving where the spire landed was relaid and never quite matches",
+  "zone": "UTC",
+  "seed": "largo-da-torre-e05",
+  "engine": "0.3.0-alpha.1",
+  "epoch": "2026-11-29T00:00:00Z",
+  "speed": 120,
+  "renderer": "Three.js WebGL 2",
+  "fallback": "None. WebGL 2 is required",
+  "reviewUTC": [
+    "2028-06-20T16:00:42Z",
+    "2028-08-20T16:00:42Z",
+    "2036-06-20T16:00:42Z"
+  ],
+  "credits": "All imagery is generated in code from the seed. Three.js 0.185.1 (MIT) and Living Timeline 0.3.0-alpha.1 (MIT). No outside assets, fonts, sounds or images"
+}

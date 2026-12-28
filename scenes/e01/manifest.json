@@ -1,0 +1,27 @@
+{
+  "id": "e01",
+  "title": "Where the Water Tank Stood",
+  "style": "American Precisionism",
+  "reference": "George Ault, Bright Light at Russell's Corners (refs/13), with The Ricks Barn (refs/15) as the daylight check",
+  "techniques": [
+    "Hard planes, each held to nearly one value, drawn as projected Canvas polygons with a fixed grain",
+    "Light with a sharp boundary: every beam is cut exactly on each plane it crosses, and the night lamp falls in three flat steps"
+  ],
+  "pitch": "A painted wall fades in the sun everywhere except where a shadow falls. When the water tank casting that shadow is taken down, its shadow stays.",
+  "location": "An invented mill-city block",
+  "viewpoint": "Fourth-floor window, looking level across a lower roof at the blank south wall next door",
+  "routine": "Each day a sheet of sun crosses the wall, the pigeon keeper flies the flock through it, and at dusk the keeper lights the lamp. Rain and working crews keep the birds in.",
+  "trace": "Paint shaded by a rooftop object does not fade, so the shadow of the tank stays on the wall after the tank is gone. Painters cannot reach behind the pigeon loft, so the coat before survives there.",
+  "zone": "UTC",
+  "seed": "south-wall-cobalt",
+  "engine": "0.3.0-alpha.1",
+  "epoch": "2026-12-26T00:00:00Z",
+  "speed": 120,
+  "renderer": "Canvas 2D",
+  "reviewUTC": [
+    "2027-02-07T10:29:00Z",
+    "2027-02-22T10:50:00Z",
+    "2027-02-28T10:29:00Z"
+  ],
+  "credits": "Design and code by entrant E01 for Living Paintings. All imagery is generated in code. World clock by Living Timeline 0.3.0-alpha.1 (MIT)."
+}

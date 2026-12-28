@@ -1,0 +1,32 @@
+{
+  "source": "Living-Paintings.md · Sample frames for the parcel scene",
+  "purpose": "Hand-set layout examples only. Production weather can differ.",
+  "seed": "Gullhaven",
+  "zone": "UTC",
+  "epoch": "2027-06-18T00:00:00Z",
+  "arrival": "2027-06-18T18:00:00Z",
+  "pickup": "2027-06-19T07:00:00Z",
+  "samples": [
+    {
+      "at": "2027-06-18T12:00:00Z",
+      "sunDeg": 54,
+      "weather": { "rain": 0, "fog": 0, "tempC": 21 },
+      "lamp": "off",
+      "parcel": "absent"
+    },
+    {
+      "at": "2027-06-18T21:00:00Z",
+      "sunDeg": -3,
+      "weather": { "rain": 0.7, "fog": 0.2, "tempC": 16 },
+      "lamp": "on",
+      "parcel": "present"
+    },
+    {
+      "at": "2027-06-19T08:00:00Z",
+      "sunDeg": 22,
+      "weather": { "rain": 0, "fog": 0.1, "tempC": 17 },
+      "lamp": "off",
+      "parcel": "collected"
+    }
+  ]
+}

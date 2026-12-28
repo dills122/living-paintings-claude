@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Living Paintings</title>
+<meta name="description" content="Ten animated paintings, each a place with its own clock. They keep changing while you are away.">
+<meta property="og:title" content="Living Paintings">
+<meta property="og:description" content="Ten animated paintings, each a place with its own clock. They keep changing while you are away.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dills122.github.io/living-paintings-claude/">
+<meta property="og:image" content="https://dills122.github.io/living-paintings-claude/stills/e02.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gloock&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17384a;--ink:#f4ead2;--hot:#f7e6a8;--soft:color-mix(in srgb,var(--ink) 80%,var(--bg));--line:color-mix(in srgb,var(--ink) 26%,var(--bg));--deep:color-mix(in srgb,var(--bg) 72%,#000)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,"Avenir Next",system-ui,sans-serif;overflow-x:clip;transition:background-color .6s}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:24px}
+p{margin:0;max-width:62ch}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button,.go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:0;border-radius:3px;background:var(--hot);color:#191512;font:600 16px/1.2 Figtree,"Avenir Next",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button:hover,.go:hover{background:var(--ink)}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.deep{background:var(--deep);transition:background-color .6s}
+#bar{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:0 max(5vw,16px)}
+#bar>a{font:24px/1 Gloock,Georgia,serif;text-decoration:none;white-space:nowrap}
+#bar nav a{display:inline-flex;align-items:center;min-height:44px;margin-left:18px;text-underline-offset:4px;text-decoration-color:var(--line)}
+#screen{position:relative;height:clamp(340px,66svh,900px);background:#000;overflow:hidden}
+#controls,#label{display:none;align-items:center;justify-content:space-between;gap:8px 20px;padding:8px max(3vw,16px);background:var(--deep)}
+.piece #controls,.piece #label{display:flex}.piece #bar{display:none}#controls{flex-wrap:wrap}#controls>a{display:inline-flex;align-items:center;min-height:44px}
+.piece #screen{height:calc(100svh - 132px);min-height:380px}
+#label div{text-align:center}#label b{display:block;font:400 22px/1.2 Gloock,Georgia,serif}#label .clock{color:var(--soft)}
+#speed{width:clamp(110px,17vw,245px);height:44px;margin:0;accent-color:var(--hot);cursor:pointer}#rate{min-width:5.2em;font-variant-numeric:tabular-nums}
+button:disabled{background:transparent;color:var(--soft);cursor:default}
+#notice{position:absolute;inset:auto 0 0;padding:20px;text-align:center;max-width:none;color:#fff}.live #notice{display:none}
+#still,#stage,#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#still{object-fit:cover}#stage{visibility:hidden}.live #stage{visibility:visible}#stage canvas{display:block}
+#shut{position:absolute;right:16px;top:16px;display:none}
+.fill{overflow:hidden}.fill #screen{position:fixed;inset:0;height:100dvh;z-index:9}.fill #shut{display:inline-flex}.fill.idle #shut:not(:focus-visible){opacity:0}.fill.idle{cursor:none}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);align-items:start}
+.lead p{margin-top:16px;color:var(--soft);font-size:19px}
+.now{border-top:2px solid var(--hot);padding-top:16px}.now p{margin:8px 0 0;font-size:17px}.now .row{margin-top:20px}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.clock{font-variant-numeric:tabular-nums}
+#wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(30px,4vw,52px) clamp(16px,2.4vw,30px);margin-top:32px}
+#wall a{grid-column:span 5;text-decoration:none}#wall a:nth-child(4n+1),#wall a:nth-child(4n){grid-column:span 7}
+#wall img{width:100%;height:clamp(230px,31vw,420px);object-fit:cover}
+#wall h3{margin-top:16px}#wall p{margin-top:6px;color:var(--soft)}#wall a:hover h3{color:var(--hot)}
+.away{margin-top:30px;display:grid;gap:4px}
+.away a{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) 7.5rem;gap:16px;align-items:center;min-height:44px;text-decoration:none}
+.away i{display:block;height:18px;background:var(--ink)}.away a:hover i{background:var(--hot)}.away b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,4vw,56px);margin-top:28px}.trio h3{margin-bottom:8px}.trio p{color:var(--soft)}
+dl{display:grid;gap:14px;margin:0}dt{font-weight:600}dd{margin:0;color:var(--soft)}
+#since{margin-top:18px;color:var(--ink)}
+.then{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:20px 32px;margin-top:28px}
+.then img{width:100%;height:auto;aspect-ratio:16/9}
+.then div{display:grid;gap:8px;align-content:start}
+.then button{display:block;width:100%;padding:14px 16px;background:transparent;color:var(--ink);text-align:left;font-weight:400;line-height:1.45;border:1px solid var(--line)}
+.then button b{display:block;font-size:18px}.then button:hover{border-color:var(--ink)}
+.then button[aria-pressed=true]{background:var(--ink);color:#191512;border-color:var(--ink)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,30px)}
+.pair a{text-decoration:none}.pair img{width:100%;height:clamp(150px,20vw,270px);object-fit:cover}.pair span{display:block;margin-top:12px;color:var(--soft)}.pair a:hover h3{color:var(--hot)}
+footer p+p{margin-top:12px}footer p{color:var(--soft)}
+@media(max-width:760px){.lead,.then,.trio{grid-template-columns:minmax(0,1fr)}#wall a:nth-child(n){grid-column:1/-1}#wall img{height:auto;aspect-ratio:16/10}.away a{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-block:6px}.away i{grid-row:2;grid-column:1/-1;height:12px}#bar nav a{margin-left:12px}}
+@media(max-width:760px){#controls{gap:4px 12px}#controls>a{flex:1 0 calc(100% - 150px)}#controls .row{display:contents}#fill{order:1}#controls label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#speed{order:2;flex:1 0 110px;width:auto}#rate{order:3;text-align:right}#live{order:4;padding:0 12px}.piece #screen{height:calc(100svh - 190px)}#label b{font-size:19px}}
+@media(max-width:430px){#bar>a{font-size:20px}#bar nav a{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="controls"><a href="#">← All ten</a><div class="row"><label for="speed">Speed</label><input id="speed" type="range" min="0" step="1" disabled><output id="rate" for="speed"></output><button id="live" disabled>Live</button><button id="fill">Full screen</button></div></header>
+<header id="bar"><a href="#">Living Paintings</a><nav aria-label="Site"><a href="#all">All ten</a><a href="#time">How time works</a></nav></header>
+<main>
+  <section id="screen" aria-label="Live painting"><img id="still" alt="" hidden><div id="stage"></div><p id="notice" role="status"></p><button id="shut">Close</button></section>
+  <nav id="label" aria-label="Switch painting"><button id="prev" aria-label="Previous painting">←</button><div aria-live="polite"><b id="name"></b><span class="clock"></span></div><button id="next" aria-label="Next painting">→</button></nav>
+  <div id="home">
+    <section class="band"><div class="lead">
+      <div><h1>Ten paintings that keep going when you leave</h1><p>Each one is a place with its own weather, work and accidents. Things happen there whether or not anyone is watching, and they leave marks.</p></div>
+      <div class="now" id="now"></div>
+    </div></section>
+    <section class="band deep" id="all"><h2>All ten</h2><div id="wall"></div></section>
+    <section class="band" id="time">
+      <h2>Stay away for a week, and this much time passes</h2>
+      <div class="away" id="away"></div>
+      <div class="trio">
+        <div><h3>The clock never stops</h3><p>Every painting started its own clock in late 2026. Some run at 12 times our speed, some at 480.</p></div>
+        <div><h3>Nothing is a loop</h3><p>When you open a painting, it works out everything that has happened since it began, then shows you the present.</p></div>
+        <div><h3>Everyone sees the same moment</h3><p>Two people who open the same painting at the same time see the same weather, the same people and the same marks.</p></div>
+      </div>
+    </section>
+  </div>
+  <div id="piece" hidden></div>
+</main>
+<footer class="band deep"><div>
+  <p>Living Paintings came out of a one-evening jam. Ten contestants, each a separate Claude Opus 5.6 session, got the same brief and built one painting each.</p>
+  <p>Every scene is drawn by code as you watch. The places are invented, and the styles follow painting traditions. Built with Living Timeline, Three.js and Canvas.</p>
+  <p><a href="https://github.com/dills122/living-paintings-claude">Code on GitHub</a> · <a href="credits.txt">Credits</a></p>
+</div></footer>
+<script type="module">
+import { play } from './player.js'
+// Clock settings and titles come from each painting's own manifest at build time.
+const worlds = /*WORLDS*/{}
+const paintings = [
+  { id: 'e01', slug: 'water-tank', bg: '#1d3b86', ink: '#f3efe6', hot: '#ff8a4f', place: 'A rooftop in a mill city',
+    hook: 'The tank is gone. Its shadow is still on the wall.',
+    now: 'Each day a sheet of sunlight slides across the wall. The pigeon keeper sends up the flock, and a lamp comes on at dusk. Rain or a working crew keeps the birds in.',
+    mark: 'Sun fades the paint, except where the tank shades it. When the tank comes down, a blue tank-shaped mark stays until the painters cover it.',
+    wait: 'A crew taking a tank apart, plank by plank.',
+    then: ['The tank stands, and shades the wall behind it.', 'The crew takes it down. The birds stay in.', 'No tank. The wall remembers where it was.'] },
+  { id: 'e02', slug: 'ship-up-the-hill', bg: '#14302d', ink: '#e8f0e4', hot: '#f2c48a', place: 'Tarry Sands, a northern bay',
+    hook: 'A stranded ship slowly becomes a village.',
+    now: 'On the big tides the bay drains, and villagers strip the wreck by lantern. Each load crosses the sand on a sledge and is built into a house.',
+    mark: 'The hull shrinks to bare ribs. Its stern windows end up lit again, as the front of the hall on the hill.',
+    wait: 'A revenue cutter rounding the headland. Every lantern on the sand goes out.',
+    then: ['Nearly the whole ship, and one house.', 'The stern crosses the sand on a sledge.', 'Bare ribs, with a village above them.'] },
+  { id: 'e03', slug: 'twelve-doors', bg: '#47200f', ink: '#fbe9d8', hot: '#ff9d57', place: 'Hob’s Ring, a brickworks on a fen',
+    hook: 'A fire walks around a kiln, one door every hour.',
+    now: 'Stokers feed the fire and workers empty the cooled chambers. Each batch of bricks becomes one band of the viaduct behind.',
+    mark: 'Bricks caught in a gale burn black. They go into the viaduct anyway, and the dark patch stays.',
+    wait: 'A gale. It flattens the smoke and overheats the fire for several real hours.',
+    then: ['Calm weather, early in the build.', 'A gale flattens the smoke, and the kiln runs too hot.', 'Calm again, with more arches and one black patch.'] },
+  { id: 'e04', slug: 'moon-fields', bg: '#17384a', ink: '#f4ead2', hot: '#f7e6a8', place: 'Tsukikubo, a mountain hamlet',
+    hook: 'One moon in every field, for as long as someone tends it.',
+    now: 'Each night the water-keeper walks down the hill with a lantern, opening gates. Each field floods, and a moon appears in it.',
+    mark: 'When a family leaves, its fields turn to reeds and then forest. The neighbors dig a ditch around the gap, and the keeper walks a new way.',
+    wait: 'A storm that bursts a bank and drains a field.',
+    then: ['All 41 fields are kept.', 'A family has gone, and reeds take its fields.', 'Forest stands there now. The ditch goes around it.'] },
+  { id: 'e05', slug: 'everyone-moves-over', bg: '#3b3d9b', ink: '#fff3dc', hot: '#ffd98a', place: 'Largo da Torre, a river town',
+    hook: 'You never see the tower, only where its shadow sends people.',
+    now: 'People crowd into the shade in summer, the sun in winter and the lamplight at night. The bell rings every 30 seconds, and by day it sends up the pigeons.',
+    mark: 'Lightning took the spire, so the shadow is blunt now. Seven plane trees follow the path its tip used to trace.',
+    wait: 'Cloud. The shadow fades, and the crowd scatters across the square.',
+    then: ['The tower’s shadow still has its point.', 'The day after the storm. The spire lies roped off.', 'Eight years on, trees follow the old tip.'] },
+  { id: 'e06', slug: 'one-stone-each', bg: '#143c7d', ink: '#eaf3ff', hot: '#ffbe98', place: 'The Long Saddle, a mountain pass',
+    hook: 'Every traveler adds a stone. Every storm can add a cairn.',
+    now: 'Three to five travelers cross each day. Each one stops at a cairn, leaves a stone and walks on.',
+    mark: 'Where a storm strands someone, a new cairn stands afterward, and the path runs through it.',
+    wait: 'A whiteout, with one lantern stopped in the middle of the pass.',
+    then: ['An open gap on the pass.', 'A traveler is caught there in a whiteout.', 'A cairn marks that exact spot.'] },
+  { id: 'e07', slug: 'what-was-spilled', bg: '#46233a', ink: '#fbeee6', hot: '#ff8f9b', place: 'An upstairs dining room in Portugal',
+    hook: 'Every stain on this cloth can become a flower.',
+    now: 'Meals are laid, eaten and cleared while window light crosses the table. In between, someone sews. Some days there is a cat.',
+    mark: 'A spill is sewn into a flower of the same shape, in the same place, and it stays for good.',
+    wait: 'A glass tipping over. It happens once every several real hours.',
+    then: ['Dinner is laid. The middle of the cloth is bare.', 'A glass goes over.', 'A year later, a red flower in the same place.'] },
+  { id: 'e08', slug: 'one-moon', bg: '#2b3246', ink: '#f3eedb', hot: '#f3e3a2', place: 'Lantern Basin, a terrace with no streets',
+    hook: 'The moon is lent out to fifteen houses, one slice at a time.',
+    now: 'Each night a lamplighter walks around the pool, then hands a slice of moon to one house or collects it. Fifteen nights of lending, then fifteen of taking back.',
+    mark: 'A house that keeps its slice too long turns white from the window outward. The white takes many moons to weather away.',
+    wait: 'A door that stays shut when he knocks.',
+    then: ['The first night. A whole moon and dark houses.', 'Two houses have kept their slices.', 'The moon is whole again, but those houses stay pale.'] },
+  { id: 'e09', slug: 'whitsters-meadow', bg: '#2a4824', ink: '#f7f1dd', hot: '#ffa07f', place: 'A bleaching ground in Brabant, about 1565',
+    hook: 'One pig, and a whole meadow of clean linen.',
+    now: 'Crews fling ditch water over the cloth three times a day until it turns white. At night a watchman walks between the strips with a lantern.',
+    mark: 'The sow’s muddy route stays across the cloth. Strips are lifted to be washed again, and a pale new piece of fence shows where she got out.',
+    wait: 'The sow breaking out. It happens about twice a real day.',
+    then: ['A working afternoon. The sow is asleep.', 'She is loose, and the crews run after her.', 'The next day, the meadow still shows her route.'] },
+  { id: 'e10', slug: 'low-rows', bg: '#3b4030', ink: '#f1f1e2', hot: '#f7a868', place: 'A frost hollow in the Hudson Valley, about 1910',
+    hook: 'On frost nights, smoke decides which blossom survives.',
+    now: 'When frost comes, an orchardist lights pots between the rows until smoke covers the trees. The rest of the year brings mowing, picking, pruning and snow.',
+    mark: 'Trees that keep losing their blossom are felled and replaced. The exposed rows stay young while the sheltered ones grow old.',
+    wait: 'A frost night in spring, when the lantern goes around.',
+    then: ['The first spring. All five rows are full.', 'Twenty years later, two rows are mostly saplings.', 'Weeks after the frost, petals lie under the trees the smoke saved.'] }
+].filter(p => worlds[p.id]).map(p => ({ ...p, ...worlds[p.id] }))
+
+const $ = id => document.getElementById(id), root = document.documentElement, body = document.body
+const HOUR = 36e5, DAY = 864e5
+let stop, shown, idle, visit, clock
+
+// Day 1 is the day the painting's clock started, counted in its own time zone.
+const parts = (p, t) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: p.zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }).formatToParts(t).map(x => [x.type, x.value]))
+const dayOf = (p, t) => { const a = parts(p, t); return Date.UTC(a.year, a.month - 1, a.day) / DAY }
+const there = (p, now = Date.now()) => Date.parse(p.epoch) + (now - Date.parse(p.epoch)) * p.speed
+const stamp = (p, t) => { const a = parts(p, t); return `Day ${(dayOf(p, t) - dayOf(p, Date.parse(p.epoch)) + 1).toLocaleString('en-US')}, ${a.hour}:${a.minute}` }
+const span = days => days < 1 ? (h => `${h} hour${h === 1 ? '' : 's'}`)(Math.max(1, Math.round(days * 24))) : days < 730 ? (d => `${d} day${d === 1 ? '' : 's'}`)(Math.round(days)) : `${(days / 365.25).toFixed(1)} years`
+const onNow = () => paintings[Math.floor(Date.now() / HOUR) % paintings.length]
+
+function show(p) {
+  if (shown === p.id) return
+  stop?.(); clock = undefined; shown = p.id; body.classList.remove('live'); body.dataset.ready = ''
+  // Never show a saved still while loading: it is from another moment, so the live picture would seem to jump.
+  $('still').hidden = true; $('notice').textContent = 'Opening painting…'; pace(p)
+  for (const k of ['bg', 'ink', 'hot']) root.style.setProperty('--' + k, p[k])
+  $('still').src = `stills/${p.id}.jpg`; $('still').alt = `${p.title}. ${p.hook}`
+  stop = play(p.id, $('stage'), {
+    onReady: c => { clock = c; pace(p); body.classList.add('live'); body.dataset.ready = p.id; tick() },
+    onError: () => { body.dataset.ready = 'error'; $('still').hidden = false; $('notice').textContent = 'The live painting could not start. This is a saved still.'; for (const e of document.querySelectorAll('.clock')) e.textContent = 'This painting can’t run in this browser, so you are seeing a still.' }
+  })
+}
+
+// Speeds to choose from: real time, two slower steps, the artist's own speed, and faster.
+const stops = p => p.speed <= 24 ? [1, p.speed / 4, p.speed, 60, 120] : p.speed <= 60 ? [1, 10, p.speed, 120, 240] : [1, 10, p.speed <= 120 ? 30 : 60, p.speed, p.speed * 2]
+function pace(p) {
+  const list = stops(p), rate = clock?.rate ?? p.speed, live = clock?.isLive ?? true
+  $('speed').max = list.length - 1; $('speed').value = list.indexOf(rate); $('speed').disabled = !clock
+  $('rate').textContent = rate === 1 ? 'Real time' : rate + '×'; $('speed').setAttribute('aria-valuetext', $('rate').textContent)
+  $('live').disabled = !clock || live; $('live').textContent = live ? 'Live' : 'Back to live'
+}
+$('speed').oninput = () => { const p = paintings.find(q => q.id === shown); clock?.select(stops(p)[$('speed').valueAsNumber]); pace(p); tick() }
+$('live').onclick = () => { clock?.rejoin(); pace(paintings.find(q => q.id === shown)); tick(); $('speed').focus({ preventScroll: true }) }
+const step = n => { const i = paintings.findIndex(q => q.slug === visit); location.replace('#' + paintings[(i + n + paintings.length) % paintings.length].slug) }
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1)
+
+function home() {
+  const p = onNow(), next = paintings[(paintings.indexOf(p) + 1) % paintings.length]
+  const until = new Date((Math.floor(Date.now() / HOUR) + 1) * HOUR).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+  $('now').innerHTML = `<h3>On now: ${p.title}</h3><p>${p.hook}</p><p class="clock"></p>
+    <div class="row"><a class="go" href="#${p.slug}">Open this painting</a><span>${next.title} is on at ${until}</span></div>`
+  show(p)
+}
+
+function piece(p) {
+  const i = paintings.indexOf(p), back = paintings.at(i - 1), next = paintings[(i + 1) % paintings.length]
+  const near = (q, label) => `<a href="#${q.slug}"><img src="stills/${q.id}.jpg" alt=""><span>${label}</span><h3>${q.title}</h3></a>`
+  $('piece').innerHTML = `
+    <section class="band"><div class="lead"><div><h1>${p.title}</h1><p>${p.hook}</p><p id="since" hidden></p></div>
+      <dl><div><dt>Place</dt><dd>${p.place}</dd></div><div><dt>Style</dt><dd>${p.style}</dd></div><div><dt>Pace</dt><dd>Live, one hour here is ${span(p.speed / 24)} there. Slide the speed down to watch in real time.</dd></div></dl></div></section>
+    <section class="band deep"><h2>What time did here</h2><div class="then"><img id="big" width="1400" height="788" alt="">
+      <div>${['Before', 'During', 'After'].map((label, n) => `<button data-n="${n}"><b>${label}</b>${p.then[n]} ${stamp(p, Date.parse(p.review[n]))}</button>`).join('')}</div></div></section>
+    <section class="band"><h2>If you stay a while</h2><div class="trio"><div><h3>What keeps happening</h3><p>${p.now}</p></div><div><h3>What stays behind</h3><p>${p.mark}</p></div><div><h3>Worth waiting for</h3><p>${p.wait}</p></div></div></section>
+    <nav class="band deep" aria-label="More paintings"><div class="pair">${near(back, 'Previous')}${near(next, 'Next')}</div></nav>`
+  const pick = n => { $('big').src = `stills/${p.id}-${n + 1}.jpg`; $('big').alt = p.then[n]; for (const b of document.querySelectorAll('.then button')) b.setAttribute('aria-pressed', +b.dataset.n === n) }
+  for (const b of document.querySelectorAll('.then button')) b.onclick = () => pick(+b.dataset.n)
+  pick(2)
+  $('name').textContent = p.title
+  $('fill').onclick = () => { body.classList.add('fill'); wake(); $('screen').requestFullscreen?.().catch(() => {}); $('shut').focus({ preventScroll: true }) }
+  try {
+    const key = 'seen-' + p.id, last = +localStorage.getItem(key), gone = (Date.now() - last) * p.speed / DAY
+    if (last && Date.now() - last > 6e5) { $('since').hidden = false; $('since').textContent = `Since your last visit, ${span(gone)} have passed here.` }
+    localStorage.setItem(key, Date.now())
+  } catch {}
+  show(p)
+}
+
+function route() {
+  const name = location.hash.slice(1), p = paintings.find(q => q.slug === name), key = p?.slug ?? 'home'
+  if (key !== visit) {
+    unfill(); visit = key
+    body.classList.toggle('piece', !!p); $('home').hidden = !!p; $('piece').hidden = !p
+    document.title = p ? `${p.title} · Living Paintings` : 'Living Paintings'
+    if (p) piece(p); else home()
+    scrollTo({ top: 0, behavior: 'instant' }); tick()
+  } else if (!name) scrollTo({ top: 0 })
+  if (!p && name) $(name)?.scrollIntoView()
+}
+function tick() { const p = paintings.find(q => q.id === shown); if (p && body.dataset.ready !== 'error') for (const e of document.querySelectorAll('.clock')) e.textContent = `${stamp(p, clock?.time() ?? there(p))} there` }
+function wake() { body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => body.classList.add('idle'), 3000) }
+function unfill() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); body.classList.remove('fill') }
+
+$('wall').innerHTML = paintings.map(p => `<a href="#${p.slug}" data-id="${p.id}"><img src="stills/${p.id}.jpg" alt="" loading="lazy"><h3>${p.title}</h3><p>${p.hook}</p></a>`).join('')
+const longest = Math.max(...paintings.map(p => p.speed))
+$('away').innerHTML = [...paintings].sort((a, b) => a.speed - b.speed).map(p => `<a href="#${p.slug}"><span>${p.title}</span><i style="width:${p.speed / longest * 100}%"></i><b>${span(p.speed * 7)}</b></a>`).join('')
+$('shut').onclick = unfill
+addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) unfill() })
+$('screen').addEventListener('pointermove', wake)
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') unfill()
+  const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key]
+  if (n && visit !== 'home' && e.target !== $('speed') && !e.altKey && !e.metaKey && !e.ctrlKey) step(n)
+})
+addEventListener('hashchange', route)
+addEventListener('pagehide', e => { if (!e.persisted) stop?.() })
+setInterval(() => { if (visit === 'home' && onNow().id !== shown) home(); tick() }, 1000)
+route()
+</script>
+</body>
+</html>
