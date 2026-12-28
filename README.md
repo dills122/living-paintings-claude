@@ -29,6 +29,8 @@ Six of the ten need WebGL 2: E02, E03, E05, E07, E08 and E10. The gallery has be
 
 Ten contestants, each a separate Claude Opus 5.6 session, got the same brief in a one-evening game jam and built one painting each. The places are invented. A sister edition made with Codex is at [living-paintings](https://github.com/dills122/living-paintings).
 
+Round two is [People Watching](https://dills122.github.io/people-watching/): six ordinary places in other times, full of people, running on your own clock. Its code is at [people-watching](https://github.com/dills122/people-watching).
+
 ## How it works
 
 [Living Timeline](https://github.com/dills122/living-timeline) rebuilds each place's whole history from a seed, a start date and a set of rules. Everyone who opens a painting at the same moment sees the same thing, and nothing is stored on a server.
