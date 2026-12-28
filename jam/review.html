@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study wall · Living Paintings</title>
+  <style>
+    :root { --paper:#f7f4ec; --ink:#142f32; --rust:#9c3a1c; --line:#c7c4b9; }
+    * { box-sizing:border-box }
+    body { margin:auto; max-width:1600px; padding:0 4vw 2rem; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia,serif }
+    button, a { color:inherit; cursor:pointer }
+    button { border:0; background:none; padding:0; font:inherit }
+    :focus-visible { outline:3px solid #b04d24; outline-offset:4px }
+    header, nav, .intro, .tools, .bar, aside { display:flex; align-items:center; gap:1.3rem; flex-wrap:wrap }
+    header, .intro, .bar { justify-content:space-between }
+    header { padding:1.1rem 0; border-bottom:1px solid var(--ink) }
+    header strong { font-size:1.35rem; font-weight:normal; letter-spacing:-.04em }
+    small, nav, .tools, .bar, figcaption, #error { font:500 .85rem/1.45 system-ui,sans-serif }
+    small { font-size:.7rem; font-weight:650; color:var(--rust); letter-spacing:.12em; text-transform:uppercase }
+    header small { margin-left:1rem }
+    nav a, aside a { text-underline-offset:.25em }
+    .intro { margin:clamp(1.5rem,3vw,3rem) 0 1.6rem; align-items:flex-end }
+    h1, h2, p, figure { margin:0 }
+    h1, h2 { font-size:clamp(2.6rem,5vw,5rem); line-height:1.08; font-weight:400; letter-spacing:-.05em }
+    p { margin-top:.5rem; color:#445351; font-size:1.06rem }
+    label { display:inline-flex; gap:.5rem; align-items:center; cursor:pointer; min-height:44px }
+    input { width:1.1rem; height:1.1rem; margin:0; accent-color:var(--ink) }
+    .primary { background:var(--ink); color:var(--paper); padding:.8rem 1.2rem }
+    .primary:hover { background:#295152 }
+    #error { color:var(--rust); margin-bottom:1rem }
+    #wall, #works { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1.6rem 1.4vw }
+    #wall button { align-self:start; text-align:left }
+    img { display:block; object-fit:contain; width:100% }
+    #wall img { aspect-ratio:1.26; background:#e8e5db }
+    #wall span { display:flex; gap:.6rem; align-items:baseline; padding-top:.55rem; line-height:1.25; font-size:clamp(1.05rem,1.37vw,1.55rem); overflow-wrap:anywhere }
+    #wall small { white-space:nowrap; flex:none }
+    #wall button:hover img { outline:2px solid var(--rust); outline-offset:3px }
+    .mono img { filter:grayscale(1) }
+    aside { margin-top:2rem; border-top:1px solid var(--line); padding-top:1.4rem }
+    aside img { width:8rem; height:auto }
+    aside p { margin:.15rem 0 }
+    aside a { margin-left:auto }
+    dialog { width:min(92vw,1150px); background:var(--paper); color:inherit; border:0; padding:1.4rem 2rem 2rem }
+    dialog::backdrop { background:#071617d9 }
+    body:has(dialog[open]) { overflow:hidden }
+    .bar { position:sticky; top:-1px; z-index:1; background:var(--paper); border-bottom:1px solid var(--line); margin-bottom:1rem; padding-bottom:.5rem; gap:.5rem }
+    .bar button { min-height:44px; padding:.5rem }
+    .bar button:hover { text-decoration:underline }
+    .bar button:first-of-type { margin-left:auto }
+    h2 { font-size:clamp(1.6rem,3vw,2.8rem); overflow-wrap:anywhere }
+    #works { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:1.2rem; gap:1rem }
+    #works img { background:#e8e5db; height:27vh }
+    #works figure:only-child { grid-column:1/-1 }
+    #works figure:only-child img { height:62vh }
+    figcaption { margin-top:.35rem; font-size:.8rem }
+    [hidden] { display:none }
+    @media (max-width:1050px) {
+      #wall { grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:2vw }
+    }
+    @media (max-width:690px) {
+      header, .intro, .tools, aside { gap:.65rem }
+      header small { display:none }
+      nav { font-size:.8rem; gap:.8rem }
+      .tools { font-size:.8rem; justify-content:space-between; width:100% }
+      .primary { padding:.8rem }
+      #wall { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+      #wall span { font-size:1rem; gap:.4rem }
+      aside a { margin-left:0 }
+      dialog { padding:1rem }
+      .bar { top:-1rem; padding:.35rem 0; gap:.2rem }
+      .bar button { padding:.35rem }
+      #works { grid-template-columns:minmax(0,1fr) }
+      #works img { height:auto; max-height:50vh }
+    }
+    @media (max-width:360px) {
+      #wall span { display:grid; gap:.1rem }
+      .tools, .bar { gap:.15rem; font-size:.74rem }
+      .primary { padding:.7rem .55rem }
+    }
+  </style>
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header>
+    <div><strong>Living Paintings</strong><small>Edition 01</small></div>
+    <nav><a href="../brief/Living-Paintings.pdf">Art book</a><a href="PITCH.md">Pitch sheet</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div aria-live="polite">
+        <h1 id="heading">Study wall</h1>
+        <p id="hint">Choose a style to study its four references, or load your own stills for a blind review.</p>
+      </div>
+      <div class="tools">
+        <label><input id="mono" type="checkbox">Grayscale</label>
+        <label><input id="blind" type="checkbox">Hide labels</label>
+        <input id="files" type="file" multiple accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+        <button id="load" class="primary">Load stills</button>
+      </div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div id="wall"></div>
+    <noscript>Enable JavaScript to compare images or open the art book above.</noscript>
+    <aside id="exercise">
+      <img src="../brief/refs/41.jpg" width="1260" height="751" alt="Grimshaw’s Humber Dockside, Hull">
+      <div>
+        <small>Lighting study</small>
+        <p>Hide the moving subject. Can you tell what passed by from the light it left behind?</p>
+      </div>
+      <a href="../brief/Living-Paintings.pdf#page=15">Open the exercise</a>
+    </aside>
+  </main>
+  <dialog id="detail" aria-labelledby="title">
+    <div class="bar">
+      <small id="index"></small>
+      <button id="previous" aria-label="Previous image or board">← Prev</button>
+      <button id="next" aria-label="Next image or board">Next →</button>
+      <button id="close" autofocus>Close ×</button>
+    </div>
+    <h2 id="title" aria-live="polite"></h2>
+    <p id="cue"></p>
+    <div id="works"></div>
+  </dialog>
+</body>
+</html>

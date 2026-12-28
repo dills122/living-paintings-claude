@@ -1,0 +1,23 @@
+{
+  "name": "living-paintings-claude",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@10.9.9",
+  "scripts": {
+    "start": "node gallery/serve.mjs",
+    "build": "node gallery/build.mjs",
+    "test": "node --test jam/parcel.test.js",
+    "test:scenes": "node --test scenes/e*/trace.test.js",
+    "check": "npm test && npm run test:scenes && npm run build && node --test gallery/playback.test.mjs",
+    "preview": "node jam/preview.js",
+    "replay": "node jam/replay.js"
+  },
+  "dependencies": {
+    "pixi.js": "8.24.0",
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

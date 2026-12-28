@@ -1,0 +1,16 @@
+{
+  "id": "starter",
+  "title": "Parcel check",
+  "location": "Gullhaven",
+  "zone": "UTC",
+  "seed": "Gullhaven",
+  "engine": "0.3.0-alpha.1",
+  "epoch": "2027-06-18T00:00:00Z",
+  "speed": 1,
+  "renderer": "Canvas 2D",
+  "reviewUTC": [
+    "2027-06-18T12:00:00Z",
+    "2027-06-18T21:00:00Z",
+    "2027-06-19T08:00:00Z"
+  ]
+}

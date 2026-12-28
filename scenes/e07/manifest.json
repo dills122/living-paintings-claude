@@ -1,0 +1,26 @@
+{
+  "id": "e07",
+  "title": "What Was Spilled",
+  "pitch": "In one family's house, every stain on the good tablecloth gets embroidered into a flower. After ten years you can tell who sat where, and who was clumsy.",
+  "style": "Domestic Intimism",
+  "reference": "Le Sidaner, Garden table at dusk (brief/refs/18.jpg)",
+  "techniques": [
+    "Speckled broken colour: short dabs fixed to the cloth, each coloured by the light at its own centre",
+    "Blue-violet shadows on warm white linen, cast from a height field by the window sun, the moon, the lamp and the candle"
+  ],
+  "location": "Upstairs dining room, invented house, Viana do Castelo, Portugal",
+  "viewpoint": "Straight down from where the lamp hangs, with no horizon",
+  "routine": "Someone crosses the window and breakfast or dinner is laid, eaten and cleared; between meals the mending goes on in the hoop. A tipped glass interrupts dinner: wine spreads and salt is fetched",
+  "trace": "The stain is sewn over many sittings into a flower with the same place and outline, and stays on the cloth for good",
+  "zone": "Europe/Lisbon",
+  "seed": "what-was-spilled-e07",
+  "engine": "0.3.0-alpha.1",
+  "epoch": "2026-12-12T00:00:00Z",
+  "speed": 240,
+  "renderer": "Three.js 0.185.1, WebGL 2",
+  "reviewUTC": [
+    "2037-06-23T17:50:00Z",
+    "2037-06-23T19:12:00Z",
+    "2038-06-23T17:50:00Z"
+  ]
+}

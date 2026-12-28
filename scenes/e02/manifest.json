@@ -1,0 +1,34 @@
+{
+  "id": "e02",
+  "title": "The Ship Goes Up the Hill",
+  "style": "Romantic nocturnes",
+  "pitch": "A great wooden ship lies stranded on a tidal flat below a bare headland. The wreck belongs to the Crown, so the villagers take it by night. Lanterns cross the sand at low water and carry it home in pieces. The ship shrinks and a village rises on the hill, built from the same parts.",
+  "reference": {
+    "work": "Johan Christian Dahl, View of Dresden by Moonlight",
+    "study": "01",
+    "techniques": [
+      "Broken moonlight: moving cloud opens gaps in a shader, and each gap lights its own patch of wet sand and water.",
+      "A near-black skyline against a narrow luminous band, with a few embers of warm light that each lie reflected in the wet."
+    ]
+  },
+  "location": "Tarry Sands (invented)",
+  "place": "A tidal flat below a headland in an invented northern bay with short, dim days all year.",
+  "viewpoint": "Standing height on a low dune across the bay. Ship at left, headland at right, a thin strip of sea between them.",
+  "routine": "On the big tides around full and new moon the flat drains near midnight. The villagers strip the wreck, haul each load over the sand by sledge and, in the weeks between, build it into houses. On some nights a revenue cutter rounds the headland: the lights go out one by one and the load is dropped where it stands.",
+  "trace": "Every load is in exactly one place: ship, sledge, sand, stack or hill. The hull becomes bare ribs and the village is made only of what left it. The ship's stern stands lit on the ridge as the front of a hall. Old ribs stay in the sand when a gale brings the next ship.",
+  "zone": "UTC",
+  "seed": "tarry-sands-1",
+  "engine": "0.3.0-alpha.1",
+  "epoch": "2026-12-20T00:00:00Z",
+  "speed": 24,
+  "renderer": "Three.js WebGL 2",
+  "reviewUTC": ["2027-01-08T22:46:00Z", "2027-03-08T23:36:00Z", "2027-06-06T00:05:00Z"],
+  "evidence": {
+    "before": { "file": "evidence/1-before.png", "worldUTC": "2027-01-08T22:46:00Z" },
+    "interruption": { "file": "evidence/2-interruption.png", "worldUTC": "2027-02-04T20:12:00Z" },
+    "during": { "file": "evidence/3-during.png", "worldUTC": "2027-03-08T23:36:00Z" },
+    "after": { "file": "evidence/4-after.png", "worldUTC": "2027-06-06T00:05:00Z" },
+    "still": { "file": "evidence/still.png", "worldUTC": "2027-07-05T22:46:00Z" },
+    "stillPhone": { "file": "evidence/still-phone.png", "worldUTC": "2027-07-05T22:46:00Z" }
+  }
+}

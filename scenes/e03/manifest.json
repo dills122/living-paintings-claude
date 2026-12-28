@@ -1,0 +1,28 @@
+{
+  "id": "e03",
+  "title": "Twelve Doors",
+  "pitch": "B, approved by the director: a round twelve-door ring kiln whose fire is the hour hand of a UTC clock. Each chamber supplies one band of a viaduct, one real hour to a band and one real day to an arch. Gales burn the bricks black, and the black bricks are laid too.",
+  "location": "Hob's Ring, an invented brickworks at the edge of a fen",
+  "place": "An invented brickworks on a fen: kiln and yard in the middle, clay pit and pond in front, an unfinished brick viaduct behind",
+  "zone": "UTC",
+  "seed": "Sallow ring 956",
+  "engine": "0.3.0-alpha.1",
+  "epoch": "2026-12-14T00:00:00Z",
+  "speed": 24,
+  "renderer": "Three.js WebGL 2",
+  "style": "Industrial Romanticism",
+  "reference": "Loutherbourg, Coalbrookdale by Night (brief/refs/25.jpg)",
+  "techniques": [
+    "Black buildings cut out of burning smoke: nearly unlit 3D forms in front of a lit smoke volume",
+    "Smoke that cools in colour away from the fire: a GLSL volume lit from the fire's real position"
+  ],
+  "viewpoint": "Looking down from the lip of a clay pit onto a round twelve-door ring kiln with one central chimney",
+  "routine": "The fire moves one chamber per real hour, like an hour hand; stokers feed it and workers empty the chambers opposite",
+  "interruption": "A gale of about a week in the world, five and a half to eight real hours. It flattens the smoke, overheats the fire and burns each chamber it catches",
+  "trace": "Every chamber supplies one band of the viaduct, so a gale's overburnt bricks stay as a dark stripe",
+  "reviewUTC": [
+    "2027-02-17T08:40:50Z",
+    "2027-03-02T15:20:50Z",
+    "2027-04-30T08:40:50Z"
+  ]
+}

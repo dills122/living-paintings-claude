@@ -1,0 +1,27 @@
+{
+  "id": "e04",
+  "title": "The Fields That Keep the Moon",
+  "pitch": "A hillside of flooded rice terraces at night, with a moon lying in every field that somebody still tends.",
+  "approved": "Pitch A, in PITCH-REPLY.md at the root of the repository",
+  "style": "Japanese shin-hanga",
+  "reference": "Kawase Hasui, Rain at Maekawa (brief/refs/06.jpg)",
+  "techniques": [
+    "Flat plates close in value: every terrace is its own cut shape with one graded edge, a dark key line and fixed wood grain",
+    "Reflections cut as slits: each moon is a stack of pale horizontal cuts that scatter as water moves, and rain is ruled in fine lines that change tone from plate to plate and stop at the roofs"
+  ],
+  "location": "Tsukikubo, an invented mountain hamlet",
+  "viewpoint": "High on the opposite slope, looking across a pool to a stair of 41 fields that climbs to a flat black ridge",
+  "routine": "Each night the water-keeper walks down from the top gate with a lantern. Every gate opened floods the field below, and the moon appears in it. A storm keeps the keeper indoors.",
+  "trace": "When a household leaves, its house goes dark and its fields turn to reeds and then cedars. The neighbours cut a ditch round the gap, and the keeper walks a different way from then on.",
+  "renderer": "Canvas 2D",
+  "zone": "Asia/Tokyo",
+  "seed": "tsukikubo-keeps-the-moon",
+  "engine": "0.3.0-alpha.1",
+  "epoch": "2026-12-03T15:00:00Z",
+  "speed": 365,
+  "reviewUTC": [
+    "2029-08-01T15:50:42Z",
+    "2032-07-31T15:50:42Z",
+    "2046-07-28T15:50:42Z"
+  ]
+}
