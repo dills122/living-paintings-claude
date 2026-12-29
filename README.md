@@ -33,7 +33,7 @@ Round two is [People Watching](https://dills122.github.io/people-watching/): six
 
 ## How it works
 
-[Ordinary Hours](https://www.npmjs.com/package/ordinary-hours/v/0.3.0-alpha.7) rebuilds each place's whole history from a seed, a start date and a set of rules. Everyone who opens a painting at the same moment sees the same thing, and nothing is stored on a server.
+[Ordinary Hours](https://www.npmjs.com/package/ordinary-hours/v/1.0.0-rc.1) rebuilds each place's whole history from a seed, a start date and a set of rules. Everyone who opens a painting at the same moment sees the same thing, and nothing is stored on a server.
 
 ## Run it yourself
 

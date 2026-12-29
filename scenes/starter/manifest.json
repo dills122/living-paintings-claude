@@ -4,7 +4,7 @@
   "location": "Gullhaven",
   "zone": "UTC",
   "seed": "Gullhaven",
-  "engine": "0.3.0-alpha.7",
+  "engine": "1.0.0-rc.1",
   "epoch": "2027-06-18T00:00:00Z",
   "speed": 1,
   "renderer": "Canvas 2D",

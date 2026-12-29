@@ -18,7 +18,7 @@
   "trace": "Every load is in exactly one place: ship, sledge, sand, stack or hill. The hull becomes bare ribs and the village is made only of what left it. The ship's stern stands lit on the ridge as the front of a hall. Old ribs stay in the sand when a gale brings the next ship.",
   "zone": "UTC",
   "seed": "tarry-sands-1",
-  "engine": "0.3.0-alpha.7",
+  "engine": "1.0.0-rc.1",
   "epoch": "2026-12-20T00:00:00Z",
   "speed": 24,
   "renderer": "Three.js WebGL 2",

@@ -14,7 +14,7 @@
   "trace": "The stain is sewn over many sittings into a flower with the same place and outline, and stays on the cloth for good",
   "zone": "Europe/Lisbon",
   "seed": "what-was-spilled-e07",
-  "engine": "0.3.0-alpha.7",
+  "engine": "1.0.0-rc.1",
   "epoch": "2026-12-12T00:00:00Z",
   "speed": 240,
   "renderer": "Three.js 0.185.1, WebGL 2",
