@@ -16,7 +16,7 @@
   "renderer": "Canvas 2D",
   "zone": "Asia/Tokyo",
   "seed": "tsukikubo-keeps-the-moon",
-  "engine": "0.3.0-alpha.7",
+  "engine": "1.0.0-rc.1",
   "epoch": "2026-12-03T15:00:00Z",
   "speed": 365,
   "reviewUTC": [
