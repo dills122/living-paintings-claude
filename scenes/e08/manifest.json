@@ -16,7 +16,7 @@
   "trace": "A kept slice leaves a stripe missing from the moon, in the same place across the moon as the house along the terrace. Kept light bleaches the house from its window outward, and the wall stays white after the slice has gone back. The water never shows it.",
   "zone": "UTC",
   "seed": "lantern-basin-fifteen",
-  "engine": "0.3.0-alpha.7",
+  "engine": "1.0.0-rc.1",
   "epoch": "2026-12-20T00:00:00Z",
   "speed": 360,
   "renderer": "Three.js WebGL 2 + GLSL",

@@ -5,7 +5,7 @@
   "location": "An invented frost hollow in the Hudson Valley, about 1910",
   "zone": "Etc/GMT+5",
   "seed": "low-rows/e10",
-  "engine": "0.3.0-alpha.7",
+  "engine": "1.0.0-rc.1",
   "epoch": "2026-12-12T17:00:00Z",
   "speed": 480,
   "renderer": "Three.js WebGLRenderer, WebGL 2, GLSL",
