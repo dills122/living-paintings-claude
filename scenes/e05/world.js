@@ -1,4 +1,4 @@
-import { DAY, HOUR } from '../../engine/living-timeline.js'
+import { DAY, HOUR } from 'ordinary-hours'
 import { moonAt, sunAt } from './geometry.js'
 
 const MINUTE = HOUR / 60

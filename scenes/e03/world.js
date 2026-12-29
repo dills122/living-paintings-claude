@@ -1,5 +1,5 @@
 // Hob's Ring. One world day is one real hour at 24x, and one chamber of the kiln.
-import { DAY, HOUR, MINUTE } from '../../engine/living-timeline.js'
+import { DAY, HOUR, MINUTE } from 'ordinary-hours'
 
 export const DOORS = 12
 export const BANDS = 24          // bands in one arch, so one arch is one real day

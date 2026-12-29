@@ -1,4 +1,4 @@
-import { HOUR } from '../../engine/living-timeline.js'
+import { HOUR } from 'ordinary-hours'
 import fixture from '../../jam/parcel.json' with { type: 'json' }
 
 // The published lighting samples apply only to the three exact review times.
