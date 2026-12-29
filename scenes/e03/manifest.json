@@ -6,7 +6,7 @@
   "place": "An invented brickworks on a fen: kiln and yard in the middle, clay pit and pond in front, an unfinished brick viaduct behind",
   "zone": "UTC",
   "seed": "Sallow ring 956",
-  "engine": "0.3.0-alpha.1",
+  "engine": "0.3.0-alpha.7",
   "epoch": "2026-12-14T00:00:00Z",
   "speed": 24,
   "renderer": "Three.js WebGL 2",

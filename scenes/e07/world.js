@@ -1,4 +1,4 @@
-import { DAY, HOUR } from '../../engine/living-timeline.js'
+import { DAY, HOUR } from 'ordinary-hours'
 
 const YEAR = 365.25
 const hours = n => Math.round(n * HOUR)

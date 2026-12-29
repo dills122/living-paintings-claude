@@ -1,4 +1,4 @@
-import { HOUR } from '../../engine/living-timeline.js'
+import { HOUR } from 'ordinary-hours'
 
 export const SLOTS = 45   // stones in a finished cairn
 export const MOST = 9     // markers the pass will hold, crest included

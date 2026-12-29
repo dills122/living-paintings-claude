@@ -1,6 +1,7 @@
-import { createWorld, HOUR } from '../engine/living-timeline.js'
+import pkg from '../package.json' with { type: 'json' }
+import { createWorld, HOUR } from 'ordinary-hours'
 
-export const version = '0.3.0-alpha.1'
+export const version = pkg.dependencies['ordinary-hours']
 
 export function worldTime({ epoch, speed }, now = Date.now()) {
   const origin = Date.parse(epoch)

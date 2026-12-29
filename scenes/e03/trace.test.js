@@ -5,7 +5,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from './manifest.json' with { type: 'json' }
 import definition, { ARCHES, BANDS, LAG } from './world.js'
-import { DAY, HOUR } from '../../engine/living-timeline.js'
+import { DAY, HOUR } from 'ordinary-hours'
 import { buildWorld, worldTime } from '../../jam/runtime.js'
 
 const epoch = Date.parse(manifest.epoch)

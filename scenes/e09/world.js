@@ -1,4 +1,4 @@
-import { DAY, HOUR, MINUTE } from '../../engine/living-timeline.js'
+import { DAY, HOUR, MINUTE } from 'ordinary-hours'
 import { BEDS, HURDLES, RIPE, crossings, ditchAt, hurdleX } from './layout.js'
 
 const ROUNDS = [7.5, 11.25, 14.75]

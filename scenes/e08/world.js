@@ -1,4 +1,4 @@
-import { HOUR } from '../../engine/living-timeline.js'
+import { HOUR } from 'ordinary-hours'
 
 // Fifteen slices of moon, fifteen houses, thirty nights to a moon.
 // Slice i always belongs to house i, counted from the left in both places.
