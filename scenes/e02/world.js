@@ -1,4 +1,4 @@
-import { DAY, HOUR, MINUTE } from '../../engine/living-timeline.js'
+import { DAY, HOUR, MINUTE } from 'ordinary-hours'
 import { PARTS, HOUSE, PLOTS } from './ship.js'
 import { moonAge, moonHour, springs, tide, lowWater, workable } from './sky.js'
 

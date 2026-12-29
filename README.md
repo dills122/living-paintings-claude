@@ -33,7 +33,7 @@ Round two is [People Watching](https://dills122.github.io/people-watching/): six
 
 ## How it works
 
-[Living Timeline](https://github.com/dills122/living-timeline) rebuilds each place's whole history from a seed, a start date and a set of rules. Everyone who opens a painting at the same moment sees the same thing, and nothing is stored on a server.
+[Ordinary Hours](https://www.npmjs.com/package/ordinary-hours/v/0.3.0-alpha.7) rebuilds each place's whole history from a seed, a start date and a set of rules. Everyone who opens a painting at the same moment sees the same thing, and nothing is stored on a server.
 
 ## Run it yourself
 
@@ -47,8 +47,10 @@ npm start
 
 `npm run check` tests all ten paintings, builds the gallery and tests its clock. Every push to `main` runs the same checks and then publishes the site.
 
+The live gallery and studio tools use the locked npm package. The original Living Timeline alpha.1 kit stays in `engine/` for reference.
+
 Each painting's folder has the contestant's own README, unchanged from the jam. Some of them mention `brief/` and `PITCH-REPLY.md`, which were jam paperwork and are not included here.
 
 ## Credits
 
-Living Timeline and Three.js are MIT licensed. The speed control is adapted from the Codex edition. Every image is drawn by code.
+Ordinary Hours and Three.js are MIT licensed. The speed control is adapted from the Codex edition. Every image is drawn by code.

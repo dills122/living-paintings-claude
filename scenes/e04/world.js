@@ -1,4 +1,4 @@
-import { HOUR, DAY } from '../../engine/living-timeline.js'
+import { HOUR, DAY } from 'ordinary-hours'
 import { FIELDS, HOUSES, LEVELS, hash, route } from './land.js'
 import { YEAR, almanac, smooth, clamp, crop, chore, snowAt } from './season.js'
 

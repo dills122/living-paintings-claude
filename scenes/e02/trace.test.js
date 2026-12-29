@@ -4,7 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { buildWorld, worldTime } from '../../jam/runtime.js'
-import { DAY, HOUR } from '../../engine/living-timeline.js'
+import { DAY, HOUR } from 'ordinary-hours'
 import definition from './world.js'
 import { PARTS, GALLERY } from './ship.js'
 
