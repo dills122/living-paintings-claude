@@ -1,4 +1,4 @@
-import { HOUR } from '../../engine/living-timeline.js'
+import { HOUR } from 'ordinary-hours'
 import {
   COUNT, ROWS, DEEP, YEAR, coverage, browned, potOrder, potX, potZ, treeX, treeZ, reach, roundHours
 } from './orchard.js'

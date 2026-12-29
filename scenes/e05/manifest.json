@@ -15,7 +15,7 @@
   "trace": "Lightning takes the spire, the shadow stays blunt, and seven plane trees grow where its tip used to fall, hour by hour. The paving where the spire landed was relaid and never quite matches",
   "zone": "UTC",
   "seed": "largo-da-torre-e05",
-  "engine": "0.3.0-alpha.1",
+  "engine": "0.3.0-alpha.7",
   "epoch": "2026-11-29T00:00:00Z",
   "speed": 120,
   "renderer": "Three.js WebGL 2",
@@ -25,5 +25,5 @@
     "2028-08-20T16:00:42Z",
     "2036-06-20T16:00:42Z"
   ],
-  "credits": "All imagery is generated in code from the seed. Three.js 0.185.1 (MIT) and Living Timeline 0.3.0-alpha.1 (MIT). No outside assets, fonts, sounds or images"
+  "credits": "All imagery is generated in code from the seed. Three.js 0.185.1 (MIT) and Ordinary Hours 0.3.0-alpha.7 (MIT). No outside assets, fonts, sounds or images"
 }

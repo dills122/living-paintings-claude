@@ -1,4 +1,4 @@
-import { HOUR, MINUTE } from '../../engine/living-timeline.js'
+import { HOUR, MINUTE } from 'ordinary-hours'
 
 // Persistent facts only: when the wall was painted, what stood where, and for how long.
 // The renderer derives every faded shape from these dates.

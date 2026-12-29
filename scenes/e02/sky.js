@@ -1,5 +1,5 @@
 // Moon and tide for Tarry Sands. Pure functions of world time, shared by history and drawing.
-import { DAY, HOUR } from '../../engine/living-timeline.js'
+import { DAY, HOUR } from 'ordinary-hours'
 
 export const EPOCH = Date.parse('2026-12-20T00:00:00Z')
 const SYNODIC = 29.53
