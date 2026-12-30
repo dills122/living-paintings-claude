@@ -31,6 +31,8 @@ Ten contestants, each a separate Claude Opus 5.6 session, got the same brief in 
 
 Round two is [People Watching](https://dills122.github.io/people-watching/): six ordinary places in other times, full of people, running on your own clock. Its code is at [people-watching](https://github.com/dills122/people-watching).
 
+Since then: [Punxsutawney, 1953](https://dills122.github.io/punxsutawney-1953/), one small-town street corner with its own people, weather and weekly paper. Its code is at [punxsutawney-1953](https://github.com/dills122/punxsutawney-1953).
+
 ## How it works
 
 [Ordinary Hours](https://www.npmjs.com/package/ordinary-hours/v/1.0.0-rc.1) rebuilds each place's whole history from a seed, a start date and a set of rules. Everyone who opens a painting at the same moment sees the same thing, and nothing is stored on a server.
