@@ -3,7 +3,7 @@ import { HOUSES } from './world.js'
 
 export const POOL = 10.6 // radius of the water
 export const RING = 14.6 // radius of the house fronts
-const EAVES = 0.78 // share of a front below its gable
+export const EAVES = 0.78 // share of a front below its gable
 const DEPTH = 2.5
 export const QUAY = 18.2 // where the paving gives out into the sea
 

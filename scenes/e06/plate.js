@@ -58,6 +58,13 @@ export const DAY = {
   rock: ramp([0, '#0d1628'], [.5, '#1d2d48'], [.75, '#3a577f'], [1, '#bdd4e8'])
 }
 
+// The upper edge of the crest rock, for whoever stands on it.
+export function crest({ S, anchor, ground }, x) {
+  const t = x / S, d = (x - anchor) / S
+  return ground(2.3) + S * (.012 - .016 * smooth(.24, .15, Math.abs(d)) + .10 * smooth(.14, .62, d) + .022 * smooth(.16, .30, -d) - .045 * smooth(.34, .62, -d) +
+    .03 * (noise(t * 6, 31) - .5) + .012 * (noise(t * 24, 33) - .5) + .005 * (noise(t * 80, 35) - .5))
+}
+
 // Two finished sheets, one by night and one by day, from the same marks.
 export function paintPlates(L, scale) {
   const palettes = [NIGHT, DAY]
@@ -79,9 +86,7 @@ export function paintPlates(L, scale) {
     col[2][i] = unit * (curve(RIGHT, u) + .014 * (noise(u * 14, 12) - .5) + .003 * (noise(u * 80, 14) - .5))
     col[3][i] = foot - S * (.004 + .040 * noise(t * 2.3 + 4, 21) ** 2 + .014 * noise(t * 9, 22))
     col[5][i] = foot + S * (.004 + .020 * noise(t * 1.9 + 8, 25) + .005 * noise(t * 8, 26))
-    const d = (x - anchor) / S
-    col[4][i] = L.ground(2.3) + S * (.012 - .016 * smooth(.24, .15, Math.abs(d)) + .10 * smooth(.14, .62, d) + .022 * smooth(.16, .30, -d) - .045 * smooth(.34, .62, -d) +
-      .03 * (noise(t * 6, 31) - .5) + .012 * (noise(t * 24, 33) - .5) + .005 * (noise(t * 80, 35) - .5))
+    col[4][i] = crest(L, x)
   }
   // Long snow drifts, each a lit crest with a blue hollow behind it.
   const drifts = Array.from({ length: 12 }, () => new Float32Array(w))

@@ -4,6 +4,7 @@ import { drawFacades } from './facades.js'
 import { POOL, LIP, layHouses, terraceGeometry, groundGeometries, waterGeometry } from './terrace.js'
 import { PATH, waitingPlaces, walk, stage, span, figureTexture, poleTexture, porterVertex, porterFragment } from './porter.js'
 import * as glsl from './shaders.js'
+import { cat } from './cat.js'
 
 const DAY = 86_400_000
 const STEP = 1_800_000 // world time between footfalls, five seconds at 360x
@@ -82,6 +83,24 @@ export function mount(canvas, signal) {
   // The water only ever knew the first night: no lit window, no bleached wall.
   const housesThen = front(-0.3, none, none, none)
 
+  const mesh = (geometry, mat, order) => {
+    const m = new THREE.Mesh(geometry, mat)
+    m.frustumCulled = false
+    m.renderOrder = order
+    return m
+  }
+  // The cat above, and the cat the water remembers.
+  const puss = mirror => mesh(own(new THREE.BufferGeometry()), material(glsl.catVertex, glsl.catFragment, { ...shared, uMirror: u(mirror), uRoof: u(0) }), 3)
+  const catNow = puss(1), catThen = puss(-0.3)
+  function pose(puss, { place, facing, white, roof }) {
+    const g = puss.geometry, put = (name, values, size) => {
+      if (!g.attributes[name]) g.setAttribute(name, new THREE.Float32BufferAttribute(values, size))
+      else { g.attributes[name].array.set(values); g.attributes[name].needsUpdate = true }
+    }
+    put('position', place, 3); put('normal', facing, 3); put('aWhite', white, 1)
+    puss.material.uniforms.uRoof.value = roof
+  }
+
   const doors = u(Array.from({ length: HOUSES }, () => new THREE.Vector4()))
   const ground = material(glsl.groundVertex, glsl.groundFragment, {
     ...shared, uLit: lit, uPale: pale, uOpen: open, uDoor: doors, uLamp: lamp, uCarry: carry
@@ -101,12 +120,6 @@ export function mount(canvas, signal) {
     uTrail: u(new THREE.Vector4()), uFlame: u(new THREE.Vector4())
   }, { depthTest: false, depthWrite: false })
 
-  const mesh = (geometry, mat, order) => {
-    const m = new THREE.Mesh(geometry, mat)
-    m.frustumCulled = false
-    m.renderOrder = order
-    return m
-  }
   const empty = own(new THREE.BufferGeometry())
   const terraceNow = mesh(empty, housesNow, 3), terraceThen = mesh(empty, housesThen, 1)
   const card = own(new THREE.PlaneGeometry(1, 1))
@@ -114,8 +127,8 @@ export function mount(canvas, signal) {
   above.add(mesh(screen, skyNow, 0))
   for (const g of groundGeometries()) above.add(mesh(own(g), ground, 1))
   above.add(mesh(own(waterGeometry()), water, 2), terraceNow,
-    mesh(card, pole, 4), mesh(card, figure, 5))
-  below.add(mesh(screen, skyThen, 0), terraceThen)
+    catNow, mesh(card, pole, 4), mesh(card, figure, 5))
+  below.add(mesh(screen, skyThen, 0), terraceThen, catThen)
   final.add(mesh(screen, paper, 0))
 
   let houses = [], places = [], terrace, reach
@@ -169,7 +182,7 @@ export function mount(canvas, signal) {
       shared.uHorizon.value = view.horizon
       skyNow.uniforms.uMoon.value.set(...view.moon)
       skyThen.uniforms.uMoon.value.set(...view.pool)
-      housesThen.uniforms.uMirror.value = -view.squash
+      housesThen.uniforms.uMirror.value = catThen.material.uniforms.uMirror.value = -view.squash
     },
     draw({ time, day, dayProgress, state, active, signals }) {
       const { night, mist } = signals
@@ -213,6 +226,12 @@ export function mount(canvas, signal) {
       const scale = view.focal / (view.eye[2] - pz) // CSS pixels per world unit where he stands
       const flame = project(lamp.value.x, lamp.value.y, pz)
       paper.uniforms.uFlame.value.set(flame[0], flame[1], Math.max(1.6, 0.105 * man * scale), mix(0.7, 1, night))
+
+      // She looks up after a slice while it is in the sky.
+      const slice = act?.slice, high = slice?.from === 'sky' ? span(slice.t, 0, 0.1) * (1 - slice.t) : slice?.to === 'sky' ? slice.t * (1 - span(slice.t, 0.9, 1)) : 0
+      const since = (day + dayProgress) * DAY
+      pose(catNow, cat(since, houses, man, high, still))
+      pose(catThen, cat(since, houses, man, 0, still, true))
 
       const fall = paper.uniforms.uFall.value
       fall.set(0, 0, 1, 0)

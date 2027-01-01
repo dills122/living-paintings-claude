@@ -6,7 +6,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { buildWorld, worldTime } from '../../jam/runtime.js'
 import definition from './world.js'
-import { FIELDS, route } from './land.js'
+import { FIELDS, route, layout } from './land.js'
+import { catAt, SECOND, PACE } from './cat.js'
 
 const DAY = 864e5
 const manifest = JSON.parse(readFileSync(new URL('./manifest.json', import.meta.url)))
@@ -81,5 +82,31 @@ test('a fresh read stays under five seconds at the freeze and 30 days later', t 
     const ms = performance.now() - start
     t.diagnostic(`${wall} -> world ${new Date(s.time).toISOString()}, ${s.state.fields.filter(f => f.kept).length} fields kept, read in ${ms.toFixed(0)} ms`)
     assert.ok(ms < 5000)
+  }
+})
+
+test('the cat walks everywhere she goes, through storms and a household leaving', async () => {
+  const world = fresh(), log = world.events(epoch, after + 9 * 365 * DAY), { catAt: again } = await import('./cat.js?another-look')
+  const storms = log.filter(e => e.type === 'storm').slice(-2).map(e => e.start), moves = log.filter(e => e.type === 'departure' || e.type === 'arrival').slice(-3).map(e => e.start)
+  const starts = [...storms, ...moves].map(t => t - 1.2 * DAY).sort((a, b) => a - b)
+  for (const aspect of [16 / 9, 390 / 844]) {
+    const land = layout(aspect)
+    let seen = 0, looks = 0
+    for (const from of starts) {
+      let was = null
+      for (let t = Math.floor(from); t < from + 3 * DAY; t += 30000) {
+        const frame = world.at(t), q = catAt(frame, land)
+        if (was) {
+          const step = Math.hypot(q.x - was.x, q.y - was.y) / q.s / 30000 * SECOND
+          assert.ok(step < 1.6 * PACE, `${step.toFixed(2)} metres a second at ${new Date(t).toISOString()}`)
+          assert.ok(Math.abs(q.shown - was.shown) < 0.25, 'she vanished')
+        }
+        was = q; looks++
+        if (q.shown > 0.5 && q.x > 20 && q.x < land.W - 20 && q.y - 0.3 * q.s < 880) seen++
+        if (looks % 997 === 0) assert.deepEqual(again(fresh().at(t), layout(aspect)), q, 'a fresh look differs')
+      }
+    }
+    assert.ok(seen / looks > 0.5)
+    console.log(`  on view ${Math.round(100 * seen / looks)}% of the time at ${aspect.toFixed(2)}`)
   }
 })

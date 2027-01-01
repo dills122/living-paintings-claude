@@ -1,5 +1,6 @@
 import { layout, hash, HOUSES, LEVELS, VIEW } from './land.js'
 import { YEAR, almanac, clamp, smooth, crop, snowAt } from './season.js'
+import { catAt, drawCat } from './cat.js'
 
 // A fixed table of chance for marks that are drawn every frame.
 const CHANCE = Float64Array.from({ length: 2048 }, (_, i) => hash('chance', i))
@@ -683,6 +684,23 @@ export function mount(canvas) {
     ctx.globalAlpha = 1
   }
 
+  // The cat, cut in the same flat plates and key line as the people. Night tones her down with everything else.
+  function drawPuss(frame, ink) {
+    const q = catAt(frame, land, still)
+    if (!q || q.shown <= 0) return
+    const { dark, cloud } = frame.signals, tone = (day, night) => mix(mix(day, night, dark), ink.key, 0.14 * cloud)
+    if (q.ring > 0) {
+      // Where she touched the moon, the water closes again.
+      const x = q.x + Math.cos(q.face) * q.s * 0.3, y = q.y - q.s * 0.19
+      ctx.strokeStyle = alpha(mix(ink.waterFar, ink.moon, 0.5), 0.75 * (1 - q.ring)); ctx.lineWidth = Math.max(0.7, q.s * 0.014); ctx.beginPath()
+      for (const late of [0, 0.3]) { const e = q.s * 0.5 * (q.ring - late); if (e > 0) { ctx.moveTo(x + e, y); ctx.ellipse(x, y, e, e * 0.26, 0, 0, 7) } }
+      ctx.stroke()
+    }
+    ctx.globalAlpha = q.shown
+    drawCat(ctx, q, { fur: tone('#c9813f', '#8f6038'), far: tone('#96592c', '#5d4130'), white: tone('#efe6d2', '#bcc2b2'), key: ink.key, line: 0.85 / q.s + 0.004, eye: ink.key })
+    ctx.globalAlpha = 1
+  }
+
   // Weather is ruled over each plate in the ink that shows on it, and stops at the roofs.
   function drawWeather(signals, ink, sec) {
     const { rain, gale, snow, dark } = signals, { W } = land
@@ -755,7 +773,7 @@ export function mount(canvas) {
       for (let i = land.fields.length - 1; i >= 0; i--) drawField(land.fields[i], frame, ink, sec)
       drawSpill(signals, ink, sec); drawBreaks(state, ink)
       lay('over', day, night, dark)
-      drawDitches(state, ink, frame); drawHomes(state, signals, ink, sec); drawWork(signals, ink, sec); drawBirds(signals, ink, sec)
+      drawDitches(state, ink, frame); drawHomes(state, signals, ink, sec); drawWork(signals, ink, sec); drawBirds(signals, ink, sec); drawPuss(frame, ink)
       if (signals.walk !== null) drawKeeper(signals, ink, sec)
       if (signals.gale > 0.02) { ctx.fillStyle = alpha(ink.key, 0.22 * signals.gale); ctx.fillRect(0, 0, land.W, VIEW) }
       drawWeather(signals, ink, sec)

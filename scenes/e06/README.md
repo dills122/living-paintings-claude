@@ -24,7 +24,7 @@ The preview prints a live address and one address for each review instant. The l
 | --- | --- | --- |
 | `npm test` | Shared engine and studio checks | 3 of 3 pass |
 | `npm run replay -- e06` | The same seed gives the same world at all three review instants | PASS |
-| `node --test scenes/e06/trace.test.js` | The trace of this piece, below | 4 of 4 pass |
+| `node --test scenes/e06/trace.test.js` | The trace of this piece, below | 5 of 5 pass |
 
 The trace test asserts that:
 
@@ -32,6 +32,7 @@ The trace test asserts that:
 2. Each traveler leaves at most one stone, and only storms take stones away (checked hourly over 200 days).
 3. A fresh read takes under 5 seconds at the freeze and 30 days later, and the markers still change every month in between.
 4. Stepping through the story and jumping straight to its end give the same pass.
+5. The cat never jumps, goes out of sight only behind the crest cairn, and is the same to a page opened a moment ago.
 
 ## Clock and evidence
 
@@ -56,12 +57,15 @@ The 30-second motion clip is recorded live by the jam director and is not in thi
 - `plate.js`: the mountain, sky, snowfield and rock, painted once for night and once for day.
 - `cairn.js`: each cairn, stone by stone from the world state. Fresh stones are pale and darken over about a year.
 - `raven.js`: a raven that sits on the cairns between storms.
+- `cat.js`: a cat on the crest rock, who follows from the clock and the weather alone.
 - `index.js`: puts the picture together and draws what moves.
 - `noise.js`: seeded noise.
 
 The study was Harald Sohlberg's *Winter Night in the Mountains* (`brief/refs/29.jpg`), for color and scale only. Two techniques come from it: broad cool shapes laid as smooth glazes with faint vertical striation, and one tiny warm light that sets the scale.
 
 The raven is an addition to the approved pitch. It gives the quiet spells something to watch, and it never touches the history.
+
+So is the cat. She is ginger with a white bib and white paws, and she sits on the rock at the foot of the crest cairn with her eye on the raven. She is on view about three quarters of the time, and a whiteout sends her behind the stones until it thins.
 
 ## Provenance and credits
 

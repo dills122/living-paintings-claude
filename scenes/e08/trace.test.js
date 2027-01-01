@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { buildWorld } from '../../jam/runtime.js'
+import { layHouses } from './terrace.js'
 import definition, { HOUSES, MOON } from './world.js'
 
 const manifest = JSON.parse(readFileSync(new URL('./manifest.json', import.meta.url), 'utf8'))
@@ -62,5 +63,41 @@ test('a fresh read is under five seconds at the freeze and thirty days on', t =>
     const ms = performance.now() - start
     assert.ok(ms < 5000)
     t.diagnostic(`${name}: night ${day}, ${ms.toFixed(0)} ms`)
+  }
+})
+
+// The cat is worked out from the clock, so a fresh copy of her must agree with one that has been running for nights.
+const wide = [layHouses(1.86), 1.12], tall = [layHouses(1.34, 1.62), 1.9]
+
+test('the cat never hurries and no part of her jumps', async t => {
+  const { PACE, cat, whereabouts } = await import('./cat.js')
+  const STEP = 20_000, MINUTE = 60_000
+  for (const view of [wide, tall]) {
+    let last, shape, fastest = 0, leap = 0
+    for (let time = 13.5 * DAY; time < 17 * DAY; time += STEP) { // three short walks and the long way home
+      const now = whereabouts(time, ...view)
+      if (last) fastest = Math.max(fastest, Math.hypot(...now.p.map((v, i) => v - last.p[i])) / now.size / (STEP / 1000))
+      // Every corner of her, on the move and at each change of pose.
+      const points = (now.moving || last?.moving || time % (80 * MINUTE) < 15 * MINUTE) && time % (160 * MINUTE) < 80 * MINUTE ? cat(time, ...view).place : null
+      if (shape && points) for (let i = 0; i < points.length; i += 3) leap = Math.max(leap, Math.hypot(points[i] - shape[i], points[i + 1] - shape[i + 1], points[i + 2] - shape[i + 2]) / now.size)
+      last = now; shape = points
+    }
+    t.diagnostic(`fastest ${(fastest * 360).toFixed(2)} of her own metres for each second the visitor sees, and no part moves more than ${leap.toFixed(2)} in twenty seconds`)
+    assert.ok(fastest <= PACE * 1.6, `she went ${(fastest * 360).toFixed(2)} m for each second the visitor sees`)
+    assert.ok(leap < 0.22, `part of her moved ${leap.toFixed(3)} m in twenty seconds`)
+  }
+})
+
+test('the cat is above the porter at every door, and the water keeps her on the middle roof', async () => {
+  const live = await import('./cat.js'), again = await import('./cat.js?fresh')
+  for (const view of [wide, tall]) {
+    const middle = live.whereabouts(5 * DAY / 24, ...view)
+    assert.equal(middle.house, (HOUSES - 1) / 2)
+    for (let day = 0; day < 65; day++) for (const hour of [12, 17, 22]) {
+      const time = (day + hour / 24) * DAY, now = live.whereabouts(time, ...view)
+      assert.ok(!now.moving && now.house === day % HOUSES, `night ${day + 1}, ${hour} h`)
+      assert.deepEqual(live.whereabouts(time, ...view, 0, false, true).p, middle.p)
+    }
+    for (const time of [400.3, 12.24, 207.97, 0.35].map(day => day * DAY)) assert.deepEqual(again.cat(time, ...view), live.cat(time, ...view))
   }
 })

@@ -3,6 +3,7 @@ import { camera, drowse, paintBase, paintFront, paintGrain, paintLane, sails } f
 import { paintFence, paintLinen, paintMud, ripples, wetReach } from './linen.js'
 import { cast, cloudShadows, crows, laneTrack, paintCast, smoke } from './people.js'
 import { darkness, makeNight } from './night.js'
+import { joinCat } from './cat.js'
 
 const SPEED = 12
 const HELD = 30000 // reduced motion holds each picture for 2.5 wall seconds
@@ -64,7 +65,8 @@ export function mount(canvas, signal) {
       c => { cloth = paintLinen(c, v, frame); keys.mud = undefined })
     cached('mud', [state.trails.length, chase ? Math.round(chase.progress * 160) : Math.floor(time / 36e5)], c => paintMud(c, v, frame, cloth.fouled))
     cached('fence', [state.fence, day, mend ? Math.round(mend.progress * 60) : 0], c => paintFence(c, v, frame))
-    const crowd = cast(v, frame, secs), fires = state.vat.filter(at => time - at < 20 * 36e5).length
+    const crowd = cast(v, frame, secs)
+    const cat = joinCat(v, frame, crowd, secs, still), fires = state.vat.filter(at => time - at < 20 * 36e5).length
 
     lay('base'); sails(ctx, v, secs, wind)
     lay('linen'); ripples(ctx, cloth.webs, secs, wind); lay('mud')
@@ -84,11 +86,12 @@ export function mount(canvas, signal) {
     drowse(ctx, v, secs, smooth(5.5, 5.9, hour) * (1 - smooth(20.1, 20.6, hour)))
     paintCast(ctx, v, crowd.lane)
     // Only cloth that nothing stands in front of may catch the moon.
-    if (darkness(hour) > 0.01) cached('pale', [keys.linen, keys.mud, keys.fence], c => {
+    if (darkness(hour) > 0.01) cached('pale', [keys.linen, keys.mud, keys.fence, cat?.key], c => {
       c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(layers.linen.canvas, 0, 0)
       c.globalCompositeOperation = 'destination-out'
       for (const name of ['mud', 'fence', 'behind', 'lane', 'front', 'before']) c.drawImage(layers[name].canvas, 0, 0)
       c.restore()
+      c.globalCompositeOperation = 'destination-out'; cat?.cut(c); c.globalCompositeOperation = 'source-over'
     })
     night.paint(ctx, { hour, secs, lantern: crowd.lantern, linen: layers.pale.canvas })
     ctx.globalAlpha = 1 - 0.55 * darkness(hour); lay('grain'); ctx.globalAlpha = 1

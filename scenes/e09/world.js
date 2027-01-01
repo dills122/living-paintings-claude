@@ -1,5 +1,6 @@
 import { DAY, HOUR, MINUTE } from 'ordinary-hours'
 import { BEDS, HURDLES, RIPE, crossings, ditchAt, hurdleX } from './layout.js'
+import { catDay, catNight } from './cat.js'
 
 const ROUNDS = [7.5, 11.25, 14.75]
 export const RUN = 4 * MINUTE // 20 seconds of wall time at 12x
@@ -22,7 +23,8 @@ export default {
     lastEscape: -9,
     escapes: 0,
     washed: 0,
-    sold: 0
+    sold: 0,
+    cat: [] // her last places and today's, each with the moment she sets out for it
   }),
 
   plan({ time, day, state, after, random, pick }) {
@@ -34,10 +36,13 @@ export default {
       }
     })
     // Three pairs of whitsters, two ditches each, three rounds a day.
+    const wets = []
+    let loose = null
     ROUNDS.forEach((start, r) => {
       for (let g = 0; g < 6; g++) {
         const late = random('late/' + r + '/' + g) * 9 * MINUTE
         after('wet', hours(start) + (g % 2) * 66 * MINUTE + Math.floor(late), { g, r }, 56 * MINUTE)
+        wets.push({ g, r, from: time + hours(start) + (g % 2) * 66 * MINUTE + Math.floor(late) })
       }
     })
     after('evening', hours(17.4))
@@ -59,6 +64,7 @@ export default {
       const begin = pick('round', ROUNDS) * HOUR + (13 + random('minute') * 34 + (random('half') < 0.5 ? 66 : 0)) * MINUTE
       after('prowl', Math.floor(begin) - PROWL, { hurdle: i, gives: true }, PROWL)
       after('escape', Math.floor(begin), run, RUN)
+      loose = { ...run, from: time + Math.floor(begin) }
     } else {
       // Most days the wattle holds and she trots home again.
       for (const [k, start] of [[0, 6.4], [1, 9.9], [2, 13.6], [3, 18.6]]) {
@@ -66,6 +72,7 @@ export default {
         after('prowl', hours(start) + Math.floor(random('prowl/' + k) * 50 * MINUTE), { hurdle: i, gives: false }, 2 * PROWL)
       }
     }
+    state.cat = catDay({ time, state, wets, run: loose })
   },
 
   rules: {
@@ -89,13 +96,15 @@ export default {
       }
     },
     evening: {
-      start({ state, after }) {
+      start({ state, after, time }) {
         const beds = state.beds.map((bed, b) => ({ ...bed, b })).filter(bed => bed.web)
         const foul = beds.filter(bed => bed.mud !== null).sort((a, b) => a.mud - b.mud || a.b - b.b).slice(0, 2)
         const ripe = beds.filter(bed => bed.mud === null && bed.n >= RIPE).slice(0, 3)
-        ;[...foul, ...ripe].forEach((bed, k) => {
+        const lifted = [...foul, ...ripe]
+        lifted.forEach((bed, k) => {
           after('roll', (1 + k * 17) * MINUTE, { b: bed.b, to: bed.mud === null ? 'town' : 'wash' }, 15 * MINUTE)
         })
+        state.cat = catNight({ time, state, lifted: lifted.map(bed => bed.b) })
       }
     },
     roll: {

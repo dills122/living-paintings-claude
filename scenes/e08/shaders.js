@@ -144,6 +144,23 @@ void main(){
   outColor = vec4(c, 1.);
 }`
 
+// The cat on the roofs. Her reflection keeps its own height while the roofs under it are squashed.
+export const catVertex = /* glsl */ `
+in float aWhite; uniform float uMirror, uRoof; out vec3 vWorld; out vec3 vNormal; flat out float vWhite;
+void main(){
+  vWorld = position; vNormal = normal; vWhite = aWhite;
+  float y = uMirror > 0. ? position.y : uMirror * uRoof - (position.y - uRoof);
+  gl_Position = projectionMatrix * viewMatrix * vec4(position.x, y, position.z, 1.);
+}`
+export const catFragment = /* glsl */ `${common}
+in vec3 vWorld; in vec3 vNormal; flat in float vWhite; uniform float uNight, uMirror; uniform vec3 uHaze; out vec4 outColor;
+void main(){
+  vec3 c = mix(vec3(.50,.27,.12), vec3(.74,.69,.60), vWhite) * mix(1.12, .66, uNight) * (.62 + .40 * max(normalize(vNormal).y, 0.));
+  c = mix(c, uHaze, smoothstep(-2., -17., vWorld.z) * .10);
+  if (uMirror < 0.) c = mix(c, vec3(.17,.19,.25), .30);
+  outColor = vec4(c, 1.);
+}`
+
 export const groundVertex = /* glsl */ `
 out vec3 vWorld;
 void main(){ vWorld = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }`

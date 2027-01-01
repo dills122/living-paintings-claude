@@ -36,6 +36,7 @@ The director records the 30-second motion clip after the freeze.
 - **Within 30 seconds.** By day a hard-edged sheet of sun slides across the wall and every shadow in it moves. At night a train headlamp does the same about every 24 seconds.
 - **Across a day.** In dry weather the keeper flies the flock up to four times, then crosses the roof at dusk to light the lamp. Rain or a crew on the roof keeps the birds in.
 - **Across months.** Crews take the tank down and put a new one up, roll the pigeon loft along the wall, and repaint after each new tank.
+- **The cat.** A ginger cat with a white bib watches the pigeons from the loft roof by day, goes under the window shelf when it rains, and sleeps in the lamplight on dry nights. She is worked out from the clock and the weather alone, and changes nothing else.
 - **On return.** The tank's shadow stays on the wall until the next coat of paint. Where the loft stood while the painters worked, the previous colour is still there.
 
 ## How it works
@@ -45,7 +46,8 @@ The director records the 30-second motion clip after the freeze.
 - `space.js` holds the geometry. Live shadows, the edge of the light on every plane, and the faded shapes share one projection.
 - `index.js` draws the picture. Each shaded span is five overlapping outlines of the object's shadow, one for each step of sun that reached it, and each adds an equal share of unfaded paint.
 - `life.js` draws the people and pigeons.
-- `trace.test.js` checks the lasting mark, the painting, the interruptions, replay and load time.
+- `cat.js` decides where the cat is and how she sits, and `catbody.js` builds her form.
+- `trace.test.js` checks the lasting mark, the painting, the interruptions, replay, load time, and that the cat never hurries, jumps or sits out in the rain.
 
 ## Measured results
 
@@ -84,4 +86,4 @@ All imagery is generated in code. There are no outside assets, fonts or sounds, 
 - The sun follows the same path all year, which keeps each shadow at a constant height.
 - World time runs at 120x, but birds, crews and trains are drawn slower than that so they can be followed.
 - While a tank stands, it hides part of its own mark.
-- On a phone the loft and keeper leave the frame when the loft is at either end of the wall's rolling track.
+- On a phone the loft, the keeper and by day the cat leave the frame when the loft is at either end of the wall's rolling track.

@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs'
 import { buildWorld, worldTime } from '../../jam/runtime.js'
 import definition, { gap, MOST, SIGHT, SLOTS } from './world.js'
 import { lateral, natural, track, walk } from './route.js'
+import { PACE, catAt } from './cat.js'
 
 const manifest = JSON.parse(readFileSync(new URL('./manifest.json', import.meta.url), 'utf8'))
 const fresh = () => buildWorld(manifest, definition)
@@ -73,4 +74,23 @@ test('walking through the story and jumping straight to it give the same pass', 
   const slow = fresh()
   for (let t = before; t <= after; t += 7 * HOUR + 13 * 60000) slow.at(t)
   assert.deepEqual(slow.at(after), fresh().at(after))
+})
+
+test('the cat strolls, goes out of sight only behind the crest marker, and is the same cat to a newcomer', () => {
+  const from = before - 30 * DAY, to = before + 60 * DAY, step = 20000, storms = fresh().events(from - DAY, to).filter(e => e.type === 'whiteout')
+  const cat = at => catAt(at, storms.find(e => e.start <= at && e.end > at), true)
+  let last = cat(from), seen = 0, all = 0, sheltered = 0
+  for (let t = from + step; t < to; t += step) {
+    const now = cat(t), when = new Date(t).toISOString()
+    assert.ok(Math.abs(now.x - last.x) <= PACE * step * 1.01, 'no jump at ' + when)
+    if (now.seen || last.seen) for (const k of ['sit', 'loaf', 'curl', 'bow']) assert.ok(Math.abs(now[k] - last[k]) < .6, 'no sudden ' + k + ' at ' + when)
+    if (now.seen !== last.seen) assert.ok(Math.abs(now.x) < .05 && Math.abs(last.x) < .2, 'she is behind the stones at ' + when)
+    if (storms.some(e => t > e.start + HOUR && t < e.end - HOUR)) { assert.equal(now.seen, false, 'sheltered at ' + when); sheltered++ }
+    seen += now.seen; all++; last = now
+  }
+  const world = fresh()
+  for (let t = from; t < to; t += 11 * HOUR) for (const w of [world, ...(t < from + 8 * DAY ? [fresh()] : [])]) assert.deepEqual(catAt(t, w.at(t).active.find(e => e.type === 'whiteout'), true), cat(t))
+  assert.ok(sheltered > 0)
+  console.log(`the cat is on view ${Math.round(100 * seen / all)}% of the time`)
+  assert.ok(seen / all > .5)
 })

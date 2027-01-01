@@ -29,7 +29,8 @@ The first two are the shared tests. The third belongs to this entry. It checks t
 3. the keeper's route has changed because of it;
 4. a storm keeps the keeper in, and the bank it bursts is stone afterwards;
 5. uninterrupted playback equals a fresh direct read;
-6. a fresh read takes under five seconds at the freeze and 30 days later.
+6. a fresh read takes under five seconds at the freeze and 30 days later;
+7. the cat walks everywhere she goes, through storms and moves, and a fresh look finds her in the same place.
 
 ## What to look for
 
@@ -39,6 +40,8 @@ The first two are the shared tests. The third belongs to this entry. It checks t
 | **Interruption** | A storm keeps the keeper indoors. A bank may burst and empty its field into the one below. It is rebuilt 9 to 16 days later. |
 | **Trace** | When a household leaves, its house goes dark and its fields turn to reeds, then cedars. The neighbours cut a ditch round the gap, and the keeper walks a different way. Rebuilt banks stay stone. |
 | **Return** | Sometimes a newcomer lights the house again and clears the fields among the stumps. |
+
+A ginger cat lives at the lit house nearest the pool. On clear evenings she goes down to sit beside the moon in the water, and when the keeper reaches the long bank she follows the lantern home.
 
 A moon in every field at once is an old print convention, not optics. Here it counts the fields still kept.
 
@@ -66,6 +69,7 @@ There is no saved clip. The director records one of every entry after the freeze
 - `world.js`: the hamlet's history, rules and signals. No drawing.
 - `season.js`: the almanac, the rice year and snow.
 - `land.js`: the shape of the terraces, houses and gates.
+- `cat.js`: where the cat is, and how she is drawn.
 - `index.js`: the renderer.
 - `trace.test.js`: this entry's own test.
 

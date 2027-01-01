@@ -6,6 +6,7 @@ import test from 'node:test'
 import { buildWorld, worldTime } from '../../jam/runtime.js'
 import definition from './world.js'
 import { crossings, RIPE } from './layout.js'
+import { catAt, TOP_SPEED } from './cat.js'
 
 const manifest = JSON.parse(readFileSync(new URL('./manifest.json', import.meta.url)))
 const world = () => buildWorld(manifest, definition)
@@ -65,4 +66,27 @@ test('history stays in bounds and loads fast at the freeze and 30 days on', t =>
     assert.ok(state.trails.length < 6 && state.vat.length <= 4)
     t.diagnostic(`${wall} is meadow day ${day}: read in ${ms.toFixed(0)} ms, ${state.escapes} escapes, ${state.sold} webs sold, ${state.washed} rewashed`)
   }
+})
+
+test('the cat sleeps on clean dry cloth, moves over before it is wetted and never jumps in time', t => {
+  const w = world(), step = 2000, dawn = before - (before - Date.parse(manifest.epoch)) % DAY
+  let last, asleep = 0, all = 0
+  for (let d = -6; d < 8; d++) {
+    const from = dawn + d * DAY, wets = w.events(from - DAY, from + DAY).filter(e => e.type === 'wet')
+    for (let minute = from; minute < from + DAY; minute += 6e4) {
+      const { cat, beds } = w.at(minute).state, when = new Date(minute).toISOString(), place = cat.findLast(s => s.at <= minute)
+      for (let at = minute; at < minute + 6e4; at += step) {
+        const now = catAt(cat, at)
+        if (last) assert.ok(Math.hypot(now.x - last.x, now.z - last.z, now.up - last.up) <= TOP_SPEED * step, 'no jump at ' + when)
+        last = now
+      }
+      all++
+      if (catAt(cat, minute).curl < 1) continue
+      asleep++
+      assert.ok(beds[place.b].web && beds[place.b].mud === null, 'on clean cloth at ' + when)
+      assert.ok(!wets.some(e => e.data.g === place.b >> 2 && e.start <= minute && e.end + 36e5 > minute), 'on dry cloth at ' + when)
+    }
+  }
+  for (const at of [before, during, after, dawn + 5 * 36e5, dawn + 17.5 * 36e5 + 9 * 6e4]) assert.deepEqual(world().at(at).state.cat, w.at(at).state.cat)
+  t.diagnostic(`asleep ${Math.round(100 * asleep / all)}% of the time`)
 })

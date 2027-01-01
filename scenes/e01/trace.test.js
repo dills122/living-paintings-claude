@@ -92,3 +92,39 @@ test('a fresh page reads the whole history quickly', t => {
     assert.ok(ms < 5000)
   }
 })
+
+// The cat is worked out from the clock, so a fresh copy of her must agree with one that has been running for days.
+const home = (loft, slot, tank) => ({ loft, slot, tank }), birds = { up: 0, at: [0, 0, 0] }
+
+test('the cat never hurries and no part of her jumps', async t => {
+  const { PACE, cat, whereabouts } = await import('./cat.js')
+  const STEP = 5000, from = after - 2 * DAY, seen = new Set()
+  for (const [yard, birds, days] of [[home({ x: 16.1, z: 0 }, 1, false), { up: 0, at: [0, 0, 0] }, 3], [home({ x: 2.3, z: 0 }, 0, true), { up: 1, at: [6, 12, 5] }, 1], [home({ x: 20.4, z: 0 }, 2, false), { up: 1, at: [20, 12, 5] }, 1]]) {
+    let last, shape, fastest = 0, leap = 0
+    for (let time = from; time < from + days * DAY; time += STEP) {
+      const now = whereabouts(time, yard, birds)
+      if (last) fastest = Math.max(fastest, Math.hypot(...now.p.map((v, i) => v - last.p[i])) / (STEP / 1000))
+      // Every corner of her, on the move and for a while in each hour of rest.
+      const points = now.moving || last?.moving || time % 36e5 < 24e4 ? cat(time, yard, birds).faces.flatMap(f => f.points) : null
+      if (shape && points) leap = points.reduce((most, p, i) => Math.max(most, Math.hypot(p[0] - shape[i][0], p[1] - shape[i][1], p[2] - shape[i][2])), leap)
+      seen.add(now.where); last = now; shape = points
+    }
+    assert.ok(fastest <= PACE * 1.01, `she went ${fastest.toFixed(4)} m/s`)
+    assert.ok(leap < 0.22, `part of her moved ${leap.toFixed(3)} m in five seconds`) // a paw swinging forward is the quickest thing about her
+    t.diagnostic(`fastest ${(fastest * 120).toFixed(2)} m for each second the visitor sees, and no part moves more than ${leap.toFixed(2)} m in five seconds`)
+  }
+  assert.ok(seen.has('shelf') && seen.has('lamp') && seen.size > 4, 'she uses the shelf, the lamplight and the roof')
+})
+
+test('a fresh cat is the same cat, and she keeps out of the rain', async () => {
+  const live = await import('./cat.js'), again = await import('./cat.js?fresh')
+  const yard = home({ x: 16.1, z: 0 }, 1, false), world = fresh()
+  let wet = 0, under = 0
+  for (let time = before; time < before + 30 * DAY; time += 11 * 6e4) {
+    const now = live.whereabouts(time, yard, birds)
+    if (time % 7 === 0) assert.deepEqual(again.whereabouts(time, yard, birds), now)
+    if (world.at(time).signals.wet > 0.9) { wet++; under += now.where === 'shelf' }
+  }
+  assert.deepEqual(again.whereabouts(before, yard, birds), live.whereabouts(before, yard, birds))
+  assert.ok(under / wet > 0.9, `under the shelf for ${(100 * under / wet).toFixed(0)}% of the rain`)
+})

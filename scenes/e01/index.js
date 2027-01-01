@@ -6,6 +6,7 @@ import {
 import { STEPS, openBleach, spared, shade, outlines } from './memory.js'
 import { COATS } from './world.js'
 import { LAMP_OFF, LAMP_ON, flock, keeper, man } from './life.js'
+import { cat } from './cat.js'
 
 const DAY = 864e5
 
@@ -110,7 +111,7 @@ export function mount(canvas) {
   }
 
   // One hard plane: a flat shaded value, then the exact part of it that each beam reaches.
-  function plane(points, color, n, scene) {
+  function plane(points, color, n, scene, seam = false) {
     const sky = n[1] > 0.5 ? 1 : 0.35 + 0.4 * Math.max(0, n[2])
     let base = times(scene.light.shade, 0.72 + 0.28 * sky)
     if (scene.lamp > 0) {
@@ -128,7 +129,7 @@ export function mount(canvas) {
       const tone = css(times(color, mix(base, beam.tint, Math.min(1, power))))
       for (const sheet of beam.sheets) {
         const part = clipToSheet(points, sheet, beam)
-        if (part.length > 2) fill(part, tone, false)
+        if (part.length > 2) fill(part, tone, seam)
       }
     }
   }
@@ -570,6 +571,20 @@ export function mount(canvas) {
     }
   }
 
+  // The cat in hard planes like everyone else: one value for her front, one where her back rounds, one for the top of her.
+  const FUR = [214, 126, 52], BIB = [240, 232, 214], ROUND = [0, 0.6, 0.8]
+  function drawCat(faces, scene) {
+    const eye = [EYE.x, EYE.y, EYE.z]
+    faces.map(({ points, tone }) => {
+      const [a, b, c] = points, u = b.map((v, i) => v - a[i]), v = c.map((w, i) => w - a[i])
+      const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], size = Math.hypot(...n) || 1
+      const middle = eye.map((_, i) => points.reduce((sum, p) => sum + p[i], 0) / points.length), to = eye.map((e, i) => e - middle[i])
+      return { points, tone, n: n.map(k => k / size), far: Math.hypot(...to), seen: n[0] * to[0] + n[1] * to[1] + n[2] * to[2] > 0 }
+    }).filter(f => f.seen).sort((a, b) => b.far - a.far).forEach(({ points, tone, n }) => {
+      plane(points, times(tone ? BIB : FUR, n[0] < -0.55 || n[1] < -0.4 ? 0.78 : 1), n[1] > 0.75 ? UP : n[1] > 0.2 ? ROUND : FRONT, scene, true)
+    })
+  }
+
   function drawRain(scene) {
     const { wet, time } = scene
     if (wet <= 0.02) return
@@ -627,6 +642,9 @@ export function mount(canvas) {
       const flight = doing('flockEarly') ?? doing('flock') ?? doing('flockNoon') ?? doing('flockLate')
       const birds = flock({ progress: flight?.progress, laps: LAPS[flight?.type], loft, wet, time, motion: view.motion })
       const person = keeper(hour, flight, loft, still)
+      const aloft = flight ? clamp(flight.progress / 0.08) * clamp((1 - flight.progress) / 0.08) : 0
+      const middle = [0, 1, 2].map(i => birds.reduce((sum, b) => sum + b.parts.at(-1)[1][i], 0) / birds.length)
+      const puss = cat(time, { loft, slot: state.loft.slot, tank: state.tank.up }, { up: aloft, at: middle }, still)
       const down = doing('tankDown'), up = doing('tankUp'), work = down ?? up
       const stage = tankStage(work ? (down ? down.progress : 1 - up.progress) : state.tank.up ? 0 : 1)
       const kit = work && crewKit(stage)
@@ -643,7 +661,7 @@ export function mount(canvas) {
       scene.washing = hung && washing(time / (still ? 6e6 : 5e5))
       if (hung) scene.casters.push(...scene.washing)
       scene.casters.push(...loftParts(loft), ...chimneyParts, ...pierParts, ...birds.flatMap(b => b.parts))
-      for (const thing of [person, kit, painters, ...movers]) if (thing) scene.casters.push(...thing.parts)
+      for (const thing of [person, puss, kit, painters, ...movers]) if (thing) scene.casters.push(...thing.parts)
       if (stage.legs) scene.casters.push(...stageParts(stage))
 
       const tools = { plane, line, tone, scene }
@@ -654,13 +672,16 @@ export function mount(canvas) {
       if (scene.washing) drawWashing(scene)
       const out = loft.z > 1.5
       const loftGroup = () => {
-        drawLoft(scene, loft); movers.forEach(m => m.draw(tools))
+        drawLoft(scene, loft)
+        if (!puss.inFront) drawCat(puss.faces, scene)
+        movers.forEach(m => m.draw(tools))
         if (!flight) birds.forEach(b => b.draw(tools))
       }
       if (!out) loftGroup()
       drawPiers(scene, stage.legs)
       if (stage.legs) drawTank(scene, stage)
       if (out) loftGroup()
+      if (puss.inFront) drawCat(puss.faces, scene)
       if (kit) kit.draw(scene, tools)
       else drawPile(scene, pile)
       person?.draw(tools)

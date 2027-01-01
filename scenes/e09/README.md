@@ -6,6 +6,8 @@ Long strips of linen lie bleaching in a meadow outside a small town, about 1565.
 
 Now and then the sow in the lane breaks the oldest hurdle in the fence and bolts across the wet cloth. The crews drop their scoops and run. She is driven home, the hurdle is woven anew, and her muddy line stays. The wash-house takes two fouled webs an evening, so the line disappears piece by piece over several meadow days.
 
+A ginger cat with a white bib and white paws sleeps on the whitest dry web she can find. She moves over a few minutes before the whitsters come to wet it, and while nothing near is dry she watches them from the top of the fence.
+
 **What a stranger can read afterwards**
 
 - A crooked brown line through a white field, pointing at one pale new hurdle in a grey fence.
@@ -36,19 +38,20 @@ npm run replay -- e09
 node --test scenes/e09/trace.test.js
 ```
 
-The trace test checks four things:
+The trace test checks five things:
 
 1. The escape can be read from what is left: mud only on webs she crossed, and one new hurdle.
 2. The mud shrinks by two webs an evening, and those webs start again from brown.
 3. A crew that ran after her falls one wetting behind.
 4. History stays within bounds, and a fresh read is fast at the freeze and 30 days later.
+5. The cat sleeps only on clean, dry cloth, never jumps from place to place, and is the same to a page opened a moment ago.
 
 Results on the final code, 2026-12-28:
 
 ```
 npm test                              # pass 3   # fail 0
 npm run replay -- e09                 PASS e09 datchet 2027-05-30T14:20:00Z 2027-05-30T14:35:57Z 2027-05-31T13:20:00Z
-node --test scenes/e09/trace.test.js  # pass 4   # fail 0
+node --test scenes/e09/trace.test.js  # pass 5   # fail 0
 ```
 
 ## Clock
@@ -87,6 +90,7 @@ The three review instants in `manifest.json` are 01, 02 and 04. The director rec
 | `linen.js` | Cloth, wet bands, ripples, mud, fence |
 | `people.js` | Figures, animals, smoke, water, cloud shadows |
 | `night.js` | Dusk, moonlight, lamps, dawn |
+| `cat.js` | The cat: where she sleeps and when she moves, settled each dawn, and how she is drawn |
 | `paint.js` | Seeded random numbers, jointed figures, pose blending |
 
 **Study.** Pieter Bruegel the Elder, *The Harvesters* (board 22). Two qualities are taken from it: a high viewpoint over one big worked shape with many small jobs, and flat clear colour inside a thin dark contour, with distance turning brown, then green, then blue. The subject, composition and figures are original.

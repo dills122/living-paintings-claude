@@ -1,6 +1,7 @@
-import { layout, paintPlates } from './plate.js'
+import { crest, layout, paintPlates } from './plate.js'
 import { drawCairn, drawFallen } from './cairn.js'
 import { ravenAt, drawRaven, drawShaken } from './raven.js'
+import { catAt, drawCat, gaze } from './cat.js'
 import { depth, lateral, track, walk, smooth } from './route.js'
 import { rng, noise } from './noise.js'
 
@@ -12,7 +13,7 @@ const blend = (a, b, t) => a.map((v, i) => Math.round(mix(v, b[i], t))).join(','
 export function mount(canvas) {
   const ctx = canvas.getContext('2d', { alpha: false })
   let L, k, plates, base, light, full, painted
-  const sprites = new Map()
+  const sprites = new Map(), pelt = [layer(1, 1), layer(1, 1)]
 
   // Where a point of the route lands, in CSS pixels. The crest marker stands in front of it all.
   const spot = (q, side, high = MAN) => {
@@ -254,6 +255,17 @@ export function mount(canvas) {
     ctx.globalAlpha = 1
   }
 
+  // The same lantern light as on the markers.
+  function lit(p, walkers, glow) {
+    let lamp
+    for (const w of walkers) {
+      const m = L.metre(Math.max(p.z, w.z)), dx = (w.lamp.x - p.x) / m, dz = (w.z - p.z) * .5
+      const power = 1.5 * glow / (1 + (Math.hypot(dx, dz) / 4.5) ** 2)
+      if (!lamp || power > lamp.power) lamp = { side: dx < 0 ? -1 : 1, dx, power }
+    }
+    return lamp
+  }
+
   function draw({ time, day, state, active, signals }) {
     if (!L) return
     const { cairns } = state, { storm, wind } = signals, sun = signals.light * (1 - .25 * storm)
@@ -284,7 +296,11 @@ export function mount(canvas) {
     // The raven sits out a whiteout somewhere else.
     const bird = storm < .25 && ravenAt(time, marks, L, full)
     if (bird) { bird.z -= .02; bird.wings = true }
-    const things = [...marks, ...walkers, ...(bird ? [bird] : [])].sort((a, b) => b.z - a.z)
+    // The cat sits it out behind the crest marker, one step further from us than its stones.
+    const cat = catAt(time, active.find(e => e.type === 'whiteout'), full), m = .93 * L.metre(2.3)
+    cat.z = 2.31; cat.tail = true; cat.x = L.anchor + cat.x * L.metre(2.3); cat.y = crest(L, cat.x) + .03 * m
+    cat.slope = Math.max(-.5, Math.min(.5, (crest(L, cat.x + .16 * m) - crest(L, cat.x - .16 * m)) / (.32 * m)))
+    const things = [...marks, ...walkers, ...(cat.seen ? [cat] : []), ...(bird ? [bird] : [])].sort((a, b) => b.z - a.z)
     let rock = false
     for (const p of things) {
       if (!rock && p.z < 4) {
@@ -292,6 +308,7 @@ export function mount(canvas) {
         ctx.drawImage(plates.nearNight, 0, plates.nearY, L.W, plates.nearH)
         if (sun > 0) { ctx.globalAlpha = sun; ctx.drawImage(plates.nearDay, 0, plates.nearY, L.W, plates.nearH); ctx.globalAlpha = 1 }
       }
+      if (p.tail) { drawCat(ctx, p, p.x, p.y, m, gaze(L, p, p.x, bird && { ...bird, seen: 1 - 4 * storm }, walkers), full ? time : 0, sun, lit(p, walkers, glow), pelt, k); continue }
       if (p.wings) { ctx.globalAlpha = 1 - 4 * storm; drawRaven(ctx, p, time, sun); if (full) drawShaken(ctx, p, wind, sun); ctx.globalAlpha = 1; continue }
       const seen = 1 - storm * smooth(4, 26, p.z) * .93
       if (!p.c) {
@@ -300,13 +317,7 @@ export function mount(canvas) {
         wick(p.lamp.x, p.lamp.y, p.tall)
         continue
       }
-      let lamp
-      for (const w of walkers) {
-        const m = L.metre(Math.max(p.z, w.z)), dx = (w.lamp.x - p.x) / m, dz = (w.z - p.z) * .5
-        const power = 1.5 * glow / (1 + (Math.hypot(dx, dz) / 4.5) ** 2)
-        if (!lamp || power > lamp.power) lamp = { side: dx < 0 ? -1 : 1, power }
-      }
-      marker(p, day, lamp, .25 + .55 * signals.cold, sun, seen)
+      marker(p, day, lit(p, walkers, glow), .25 + .55 * signals.cold, sun, seen)
     }
     if (storm > 0) flying(time, storm, sun)
   }
@@ -314,7 +325,7 @@ export function mount(canvas) {
   return {
     resize, draw,
     dispose() {
-      for (const c of [base, light, plates?.night, plates?.day, plates?.nearNight, plates?.nearDay, ...[...sprites.values()].map(s => s.canvas)]) if (c) c.width = c.height = 1
+      for (const c of [base, light, plates?.night, plates?.day, plates?.nearNight, plates?.nearDay, ...pelt, ...[...sprites.values()].map(s => s.canvas)]) if (c) c.width = c.height = 1
       sprites.clear(); plates = base = light = L = undefined
       canvas.width = canvas.height = 1
     }

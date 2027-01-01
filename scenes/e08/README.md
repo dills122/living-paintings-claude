@@ -22,7 +22,7 @@ fnm exec --using=22.23.3 npm run replay -- e08
 fnm exec --using=22.23.3 node --test scenes/e08/trace.test.js
 ```
 
-`trace.test.js` checks that every stripe missing from a full moon is in the house that kept it, that a house stays bleached after giving its slice back, that the three review stills differ only by history, and that a cold read takes under five seconds at the freeze and thirty days later.
+`trace.test.js` checks that every stripe missing from a full moon is in the house that kept it, that a house stays bleached after giving its slice back, that the three review stills differ only by history, and that a cold read takes under five seconds at the freeze and thirty days later. It also checks that the cat never hurries or jumps, that she is above the right door every night, and that the water keeps her on the middle roof.
 
 With the preview running, this checks reload, resize, reduced motion, hidden tab, repeated opening and a lost graphics context in installed Chrome:
 
@@ -37,6 +37,7 @@ Add `picture`, `motion` or `lifecycle` to run one part.
 - **The moon and the terrace are the same fifteen things.** Slice and house are both counted from the left. A dark stripe a quarter of the way across the moon belongs to the lit house a quarter of the way along.
 - **White walls are old refusals.** Kept moonlight bleaches a house outward from its window, then over the roof and across the paving to the water. The stain stays after the slice goes back and weathers away over many moons.
 - **The water is the "before" picture.** It always shows a whole moon and dark, unmarked houses. Whatever differs above has happened since.
+- **The cat follows the lamplighter.** A ginger cat with a white bib goes over the gables to sit above tonight's door, and after the fifteenth house she walks the whole terrace home. In the water she has never left the middle roof, where she sat on the first night. She is worked out from the clock alone and changes nothing else.
 
 ## Clock
 
@@ -59,6 +60,7 @@ A few houses are stubborn for forty moons at a time and refuse often. The rest r
 | `world.js` | Slices, refusals and bleaching. No drawing code |
 | `index.js` | Renderer, framing for wide and tall screens, and staging of the errand |
 | `porter.js` | The lamplighter: his path, the stages of an errand, his drawing |
+| `cat.js`, `catbody.js` | The cat: where she is and how she sits, and her form |
 | `terrace.js`, `facades.js`, `shaders.js` | Geometry, painted fronts, and all light, water and paper |
 
 ## Evidence
